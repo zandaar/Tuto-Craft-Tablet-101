@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PoE 2 (1.0) — Tablet Crafting, Atlas &amp; Waystones</title>
-  <meta name="description" content="Guide minimaliste et complet PoE 2 Patch 1.0 : Tablet Crafting pas à pas (vidéo Arkk + suivi FR live), générateur Regex façon poe2.re, Atlas Mobalytics et Waystones." />
+  <meta name="description" content="Guide minimaliste et complet PoE 2 Patch 1.0 : Tablet Crafting pas à pas (vidéo Arkk + suivi FR live), générateurs Regex Tablettes & Waystones, Atlas Mobalytics 1.0." />
   <meta name="theme-color" content="#141518" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="PoE 2 (1.0) — Tablet Crafting, Atlas & Waystones" />
-  <meta property="og:description" content="Tuto pas à pas niveau zéro + vidéo Arkk avec suivi live FR, générateur Regex intégré (Tablettes & Waystones) et strats Mobalytics 1.0." />
+  <meta property="og:description" content="Tuto pas à pas niveau zéro + vidéo Arkk avec suivi live FR, studio complet Waystones, générateurs Regex et strats Atlas Mobalytics 1.0." />
   <meta property="og:image" content="https://i.ytimg.com/vi/i7YMUfhvgjs/maxresdefault.jpg" />
 
-  <script type="text/javascript" nonce="b4153a558f694144979ebaf6eda" src="//local.adguard.org?ts=1798616802386&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAzMzg3ZGMzOTEzY2M3N2ExMDAwNjYzZDhlZTZiZThhNDA0YTQ2NjI3ODMxYjJiNGISCxIHEOGnsuDDEBgB%26filename%3Dindex-v4.html%26opi%3D103135050&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="b4153a558f694144979ebaf6eda" src="//local.adguard.org?ts=1798616802386&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.ep7CWHnK7KHcJXjLJu2cLA&amp;type=user-script"></script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23141518'/%3E%3Cpolygon points='32,10 54,32 32,54 10,32' fill='none' stroke='%23d4b886' stroke-width='4'/%3E%3C/svg%3E" />
+  <script type="text/javascript" nonce="b4153a558f694144979ebaf6eda" src="//local.adguard.org?ts=1798616802386&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA5MGE4NTg4MzlkNGY2NTlkMDAwNjYzZDkxOGZiOTFjNDA0YTQ0Y2MxZTMyNGJlZWISCxIHEOGnsuDDEBgB%26filename%3Dindex-v5.html%26opi%3D103135050&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="b4153a558f694144979ebaf6eda" src="//local.adguard.org?ts=1798616802386&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.ep7CWHnK7KHcJXjLJu2cLA&amp;type=user-script"></script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23141518'/%3E%3Cpolygon points='32,10 54,32 32,54 10,32' fill='none' stroke='%23d4b886' stroke-width='4'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,7 +31,7 @@
       --muted: #9ca3af;
       --dim: #6b7280;
 
-      /* Semantic PoE text colors ONLY */
+      /* Couleurs sémantiques PoE uniquement sur le texte */
       --poe-normal: #f4f4f5;
       --poe-magic: #8899ff;
       --poe-rare: #facc15;
@@ -43,11 +43,11 @@
       --poe-ext: #c084fc;
 
       --sub-size: 1.06rem;
-      --right-col: clamp(470px, 39vw, 700px);
+      --right-col: clamp(470px, 40vw, 720px);
     }
 
     body.video-wide {
-      --right-col: clamp(540px, 46vw, 840px);
+      --right-col: clamp(540px, 47vw, 860px);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -64,9 +64,7 @@
     a { color: var(--poe-curr); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    code, .mono {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
+    code, .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     code {
       font-size: 0.88em;
       background: var(--bg-input);
@@ -75,7 +73,6 @@
       color: #d4d4d8;
     }
 
-    /* Semantic text classes — clean, no bloated badges */
     .t-normal { color: var(--poe-normal); font-weight: 600; }
     .t-magic  { color: var(--poe-magic);  font-weight: 600; }
     .t-rare   { color: var(--poe-rare);   font-weight: 600; }
@@ -86,45 +83,28 @@
     .t-ext    { color: var(--poe-ext);    font-weight: 600; }
     .t-muted  { color: var(--muted); }
 
-    /* TOP BAR — FLAT & MINIMAL (poe2.re style) */
+    /* TOP BAR */
     .topbar {
       width: 100%;
       background: var(--bg-alt);
       border-bottom: 1px solid var(--line);
-      padding: 0.65rem 1rem;
+      padding: 0.6rem 1rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
-    .brand {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-    .brand h1 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--poe-normal);
-      letter-spacing: -0.01em;
-    }
-    .brand span {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      align-items: center;
-    }
+    .brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.6rem; }
+    .brand h1 { font-size: 1.04rem; font-weight: 700; color: var(--poe-normal); letter-spacing: -0.01em; }
+    .brand span { font-size: 0.8rem; color: var(--muted); }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 0.42rem; align-items: center; }
+
     .btn {
       background: transparent;
       border: 1px solid var(--line-strong);
       color: var(--text);
-      padding: 0.34rem 0.7rem;
+      padding: 0.32rem 0.68rem;
       border-radius: 4px;
       font-size: 0.8rem;
       font-weight: 500;
@@ -136,30 +116,38 @@
     }
     .btn:hover { background: var(--hover); border-color: var(--poe-curr); text-decoration: none; }
     .btn-primary { border-color: var(--poe-curr); color: var(--poe-curr); }
+    .btn.hidden { display: none; }
 
-    /* FULL-WIDTH 16:9 3-COLUMN GRID */
+    /* DYNAMIC LAYOUT:
+       - Onglet Craft Tablettes (vidéo visible) : 3 colonnes plein écran 16:9
+       - Autres onglets (vidéo masquée par défaut) : 2 colonnes pleine largeur */
     .layout {
       width: 100%;
       display: grid;
       grid-template-columns: 215px minmax(0, 1fr) var(--right-col);
-      min-height: calc(100vh - 48px);
+      min-height: calc(100vh - 46px);
       align-items: start;
     }
+    .layout.no-video {
+      grid-template-columns: 215px minmax(0, 1fr);
+    }
+    .layout.no-video .right-rail {
+      display: none;
+    }
 
-    /* LEFT RAIL — FLAT SIDEBAR */
+    /* LEFT RAIL */
     .left-rail {
       position: sticky;
       top: 0;
-      height: calc(100vh - 48px);
+      height: calc(100vh - 46px);
       overflow-y: auto;
       border-right: 1px solid var(--line);
       padding: 0.9rem 0.75rem 1.5rem;
       background: var(--bg);
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
+      gap: 1.05rem;
     }
-
     .rail-block-title {
       font-size: 0.7rem;
       font-weight: 700;
@@ -171,26 +159,9 @@
       justify-content: space-between;
       align-items: center;
     }
-
-    .prog-track {
-      height: 5px;
-      background: var(--bg-input);
-      border-radius: 2px;
-      overflow: hidden;
-      margin-bottom: 0.35rem;
-    }
-    .prog-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--poe-good);
-      transition: width 0.2s;
-    }
-    .prog-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
+    .prog-track { height: 5px; background: var(--bg-input); border-radius: 2px; overflow: hidden; margin-bottom: 0.35rem; }
+    .prog-fill { height: 100%; width: 0%; background: var(--poe-good); transition: width 0.2s; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
 
     .toc-list { list-style: none; display: flex; flex-direction: column; gap: 1px; }
     .toc-list button {
@@ -225,10 +196,13 @@
       white-space: nowrap;
     }
 
-    /* CENTER COLUMN — FLAT EDITORIAL / TOOL STYLE */
+    /* CENTER COLUMN */
     .center-col {
       min-width: 0;
-      padding: 0 1.4rem 3rem;
+      padding: 0 1.5rem 3rem;
+    }
+    .layout.no-video .center-col {
+      padding: 0 2rem 3rem;
     }
 
     .tabs-bar {
@@ -239,10 +213,13 @@
       border-bottom: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
-      gap: 0.15rem;
-      padding-top: 0.5rem;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.4rem;
+      padding-top: 0.45rem;
       margin-bottom: 1.15rem;
     }
+    .tabs-left { display: flex; flex-wrap: wrap; gap: 0.15rem; }
     .tab-btn {
       background: transparent;
       border: 0;
@@ -257,12 +234,12 @@
     }
     .tab-btn:hover { color: var(--text); }
     .tab-btn.active { color: var(--poe-normal); border-bottom-color: var(--poe-curr); }
-    .tab-ext-tag { font-size: 0.7rem; color: var(--poe-ext); font-weight: 600; margin-left: 0.25rem; }
+    .tab-ext-tag { font-size: 0.7rem; color: var(--poe-ext); font-weight: 600; margin-left: 0.28rem; }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* FLAT SECTIONS WITH HAIRLINE SEPARATORS (NO HEAVY BOXES) */
+    /* FLAT SECTIONS */
     .step-sec {
       padding: 1.15rem 0;
       border-bottom: 1px solid var(--line);
@@ -279,19 +256,9 @@
       gap: 0.6rem;
       margin-bottom: 0.65rem;
     }
-    .sec-head h2 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--poe-normal);
-    }
-    .sec-num {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--poe-curr);
-      margin-right: 0.4rem;
-      font-weight: 600;
-    }
+    .sec-head h2 { font-size: 1.08rem; font-weight: 700; color: var(--poe-normal); }
+    .sec-num { font-family: 'JetBrains Mono', monospace; color: var(--poe-curr); margin-right: 0.4rem; font-weight: 600; }
 
-    /* Discrete inline timecode buttons */
     .tc-row { display: inline-flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
     .tc {
       background: transparent;
@@ -304,7 +271,7 @@
       cursor: pointer;
     }
     .tc:hover { background: var(--hover); border-color: var(--poe-curr); }
-    .tc-yt { font-size: 0.72rem; color: var(--dim); }
+    .tc-yt { font-size: 0.74rem; color: var(--dim); }
     .tc-yt:hover { color: var(--text); }
 
     p { margin-bottom: 0.55rem; font-size: 0.93rem; }
@@ -319,7 +286,6 @@
     }
     li::marker { color: var(--dim); }
 
-    /* Minimal left-accent notes (no full frames) */
     .note {
       border-left: 2px solid var(--line-strong);
       padding: 0.35rem 0 0.35rem 0.85rem;
@@ -333,44 +299,31 @@
     .note-ext  { border-left-color: var(--poe-ext); }
     .note strong.note-label { display: block; margin-bottom: 0.15rem; font-size: 0.86rem; }
 
-    /* TL;DR quick strip */
     details.tldr {
       border-bottom: 1px solid var(--line);
       padding: 0.45rem 0 0.65rem;
       margin-bottom: 0.8rem;
     }
-    details.tldr summary {
-      cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--poe-curr);
-      user-select: none;
-    }
+    details.tldr summary { cursor: pointer; font-size: 0.84rem; font-weight: 600; color: var(--poe-curr); user-select: none; }
     details.tldr .tldr-body {
       margin-top: 0.55rem;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
       line-height: 1.65;
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Two-column clean split (no heavy card chrome) */
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-      margin: 0.7rem 0;
-    }
-    .split-col {
-      border-top: 2px solid var(--line);
-      padding-top: 0.55rem;
-    }
+    /* Multi-column clean splits */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem; margin: 0.7rem 0; }
+    .split-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; margin: 0.75rem 0; }
+    .split-col { border-top: 2px solid var(--line); padding-top: 0.55rem; }
     .split-col.col-good { border-top-color: var(--poe-good); }
     .split-col.col-rare { border-top-color: var(--poe-rare); }
     .split-col.col-bad  { border-top-color: var(--poe-bad); }
-    .split-col h4 { font-size: 0.88rem; margin-bottom: 0.35rem; }
+    .split-col.col-info { border-top-color: var(--poe-info); }
+    .split-col.col-ext  { border-top-color: var(--poe-ext); }
+    .split-col h4 { font-size: 0.9rem; margin-bottom: 0.4rem; }
 
-    /* Simple inline checkbox */
     .chk {
       display: inline-flex;
       align-items: center;
@@ -384,12 +337,11 @@
     .chk input { width: 15px; height: 15px; accent-color: var(--poe-good); cursor: pointer; }
     .chk.done { color: var(--dim); text-decoration: line-through; }
 
-    /* Clean flat tables */
     table { width: 100%; border-collapse: collapse; margin: 0.65rem 0; font-size: 0.87rem; }
-    th, td { text-align: left; padding: 0.48rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+    th, td { text-align: left; padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
 
-    /* Flat Regex Bar (poe2.re style) */
+    /* Flat Regex Bar */
     .rx-row {
       display: flex;
       align-items: center;
@@ -421,13 +373,13 @@
     }
     .rx-copy:hover { border-color: var(--poe-curr); color: var(--poe-curr); }
 
-    /* MINI INTERACTIVE REGEX BUILDER (poe2.re inspired) */
+    /* INTERACTIVE REGEX BUILDERS (poe2.re style) */
     .builder-wrap {
       background: var(--bg-alt);
       border: 1px solid var(--line);
       border-radius: 5px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 1.1rem;
+      padding: 0.9rem 1.05rem;
+      margin-bottom: 1.15rem;
     }
     .builder-head {
       display: flex;
@@ -435,9 +387,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.65rem;
     }
-    .builder-head h3 { font-size: 0.9rem; font-weight: 700; color: var(--poe-normal); }
+    .builder-head h3 { font-size: 0.94rem; font-weight: 700; color: var(--poe-normal); }
     .builder-output {
       display: flex;
       align-items: center;
@@ -445,8 +397,8 @@
       background: var(--bg-input);
       border: 1px solid var(--line-strong);
       border-radius: 4px;
-      padding: 0.45rem 0.65rem;
-      margin-bottom: 0.7rem;
+      padding: 0.48rem 0.7rem;
+      margin-bottom: 0.75rem;
     }
     .builder-output input {
       flex: 1;
@@ -455,22 +407,17 @@
       outline: 0;
       color: var(--poe-rare);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       min-width: 0;
     }
-    .char-count {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
+    .char-count { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
     .char-count.over { color: var(--poe-bad); font-weight: 700; }
 
     .mod-checks {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 0.28rem 0.8rem;
-      margin-top: 0.45rem;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.28rem 0.85rem;
+      margin-top: 0.35rem;
     }
     .mod-chk {
       display: flex;
@@ -487,14 +434,53 @@
     .mod-chk.is-suffix span { color: var(--poe-rare); }
     .mod-chk.is-bad span { color: var(--poe-bad); }
     .mod-chk.is-good span { color: var(--poe-good); }
+    .mod-chk small { color: var(--dim); font-size: 0.74rem; display: block; line-height: 1.25; }
 
-    /* Sub-tabs (Families & Mobalytics) */
-    .sub-bar {
+    /* Number threshold inputs inside Waystone builder */
+    .thresh-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.3rem;
-      margin-bottom: 0.85rem;
+      gap: 0.85rem;
+      padding: 0.6rem 0;
+      margin-bottom: 0.65rem;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
+    .thresh-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .thresh-item select {
+      background: var(--bg-input);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      padding: 0.22rem 0.45rem;
+      border-radius: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    /* Interactive Waystone Decision Helper */
+    .ws-decision {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.8rem;
+      margin: 0.7rem 0;
+    }
+    .ws-case {
+      border-top: 2px solid var(--line-strong);
+      padding: 0.55rem 0.2rem 0.2rem;
+    }
+    .ws-case.c-good { border-top-color: var(--poe-good); }
+    .ws-case.c-rare { border-top-color: var(--poe-rare); }
+    .ws-case.c-info { border-top-color: var(--poe-info); }
+    .ws-case.c-bad  { border-top-color: var(--poe-bad); }
+    .ws-case strong { display: block; font-size: 0.88rem; margin-bottom: 0.25rem; }
+    .ws-case p { font-size: 0.83rem; color: var(--muted); }
+
+    /* Sub-tabs */
+    .sub-bar { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.85rem; }
     .sub-btn {
       background: transparent;
       border: 1px solid var(--line);
@@ -509,31 +495,17 @@
     .sub-btn:hover { color: var(--text); border-color: var(--line-strong); }
     .sub-btn.active { border-color: var(--poe-curr); color: var(--poe-curr); background: var(--hover); }
 
-    .fam-entry {
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--line);
-    }
+    .fam-entry { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
     .fam-entry:last-child { border-bottom: 0; }
     .fam-entry.hidden { display: none; }
-    .fam-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
-    }
+    .fam-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.35rem; }
     .fam-head h3 { font-size: 0.98rem; font-weight: 700; color: var(--poe-normal); }
     .fam-note { font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-left: 0.4rem; }
 
     .moba-pane { display: none; }
     .moba-pane.active { display: block; }
 
-    /* Tools flat list */
-    .tool-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-    }
+    .tool-list { list-style: none; display: flex; flex-direction: column; }
     .tool-list li {
       border-bottom: 1px solid var(--line);
       padding: 0.55rem 0;
@@ -547,17 +519,16 @@
     .tool-list a { font-weight: 600; font-size: 0.92rem; }
     .tool-list span { font-size: 0.83rem; color: var(--muted); }
 
-    /* RIGHT RAIL — BIGGER VIDEO PLAYER + CLEAN LIVE FR SUBTITLES BELOW */
+    /* RIGHT RAIL — VIDEO + LIVE FR SUBTITLES BELOW */
     .right-rail {
       position: sticky;
       top: 0;
-      height: calc(100vh - 48px);
+      height: calc(100vh - 46px);
       border-left: 1px solid var(--line);
       background: var(--bg-alt);
       display: flex;
       flex-direction: column;
     }
-
     .video-bar {
       display: flex;
       justify-content: space-between;
@@ -587,7 +558,6 @@
       border: 0;
     }
 
-    /* LIVE FR SUBTITLE AREA (BELOW VIDEO, MINIMAL & VERY READABLE) */
     .sub-area {
       display: flex;
       flex-direction: column;
@@ -616,34 +586,12 @@
       border-bottom: 1px solid var(--line-strong);
       flex-shrink: 0;
     }
-    .sub-now-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
-      margin-bottom: 0.25rem;
-    }
-    .sub-now-title {
-      font-size: calc(var(--sub-size) * 0.9);
-      font-weight: 700;
-      color: var(--poe-rare);
-    }
-    .sub-now-tc {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--poe-curr);
-      flex-shrink: 0;
-    }
-    .sub-now-text {
-      font-size: var(--sub-size);
-      color: #ffffff;
-      line-height: 1.48;
-    }
+    .sub-now-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.25rem; }
+    .sub-now-title { font-size: calc(var(--sub-size) * 0.9); font-weight: 700; color: var(--poe-rare); }
+    .sub-now-tc { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--poe-curr); flex-shrink: 0; }
+    .sub-now-text { font-size: var(--sub-size); color: #ffffff; line-height: 1.48; }
 
-    .sub-list {
-      flex: 1;
-      overflow-y: auto;
-    }
+    .sub-list { flex: 1; overflow-y: auto; }
     .sub-item {
       width: 100%;
       text-align: left;
@@ -663,18 +611,8 @@
       padding-left: calc(0.85rem - 3px);
       color: var(--text);
     }
-    .sub-item-head {
-      display: flex;
-      align-items: baseline;
-      gap: 0.45rem;
-      margin-bottom: 0.15rem;
-    }
-    .sub-item-tc {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--poe-curr);
-      flex-shrink: 0;
-    }
+    .sub-item-head { display: flex; align-items: baseline; gap: 0.45rem; margin-bottom: 0.15rem; }
+    .sub-item-tc { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--poe-curr); flex-shrink: 0; }
     .sub-item-title { font-size: calc(var(--sub-size) * 0.82); font-weight: 600; color: var(--text); }
     .sub-item-body { font-size: calc(var(--sub-size) * 0.8); line-height: 1.42; color: var(--muted); }
     .sub-item.active .sub-item-body { color: #e4e4e7; }
@@ -718,13 +656,17 @@
     /* Responsive */
     @media (max-width: 1180px) {
       .layout { grid-template-columns: minmax(0, 1fr) clamp(400px, 42vw, 560px); }
+      .layout.no-video { grid-template-columns: 1fr; }
       .left-rail { display: none; }
+    }
+    @media (max-width: 960px) {
+      .split-3 { grid-template-columns: 1fr; }
     }
     @media (max-width: 900px) {
       .layout { grid-template-columns: 1fr; }
       .right-rail { position: static; height: auto; border-left: 0; border-bottom: 1px solid var(--line); order: -1; }
       .sub-area { max-height: 380px; }
-      .center-col { padding: 0 1rem 2rem; }
+      .center-col, .layout.no-video .center-col { padding: 0 1rem 2rem; }
       .tabs-bar { position: static; }
     }
     @media (max-width: 620px) {
@@ -748,18 +690,19 @@
   <header class="topbar">
     <div class="brand">
       <h1>PoE 2 (1.0) — Tablet Crafting, Atlas &amp; Waystones</h1>
-      <span>Compagnon vidéo Arkk (54 min) + Mobalytics + Regex</span>
+      <span id="topbar-sub">Tuto Tablettes (vidéo Arkk + suivi FR live)</span>
     </div>
     <div class="top-actions">
-      <button class="btn btn-primary" onclick="jumpVideo(320, '05:20 — Les 3 Piliers')">▶ Démarrer à 05:20</button>
+      <button class="btn btn-primary" id="btn-skip-intro" onclick="jumpVideo(320, '05:20 — Les 3 Piliers')">▶ Démarrer à 05:20</button>
       <button class="btn" id="wide-btn" onclick="toggleVideoWidth()">↔ Vidéo : Normale</button>
+      <button class="btn hidden" id="show-video-btn" onclick="toggleForceVideo(true)">▶ Ouvrir la vidéo Arkk</button>
       <button class="btn" onclick="copyPageUrl()">Copier le lien</button>
       <button class="btn" onclick="window.print()">PDF</button>
     </div>
   </header>
 
-  <!-- 3-COLUMN FULL 16:9 LAYOUT -->
-  <div class="layout">
+  <!-- DYNAMIC 3-COL (CRAFT) / 2-COL FULL-WIDTH (AUTRES ONGLETS) -->
+  <div class="layout" id="main-layout">
 
     <!-- LEFT: SOMMAIRE + CHECKLIST + RACCOURCIS -->
     <aside class="left-rail">
@@ -791,11 +734,11 @@
       </div>
 
       <div>
-        <div class="rail-block-title"><span>Onglets</span></div>
+        <div class="rail-block-title"><span>Autres onglets (plein écran)</span></div>
         <ul class="toc-list">
           <li><button onclick="openTab('tab-mods')"><span>8 Familles &amp; Regex</span><span class="toc-tc">40:41</span></button></li>
           <li><button onclick="openTab('tab-moba')"><span>Atlas Mobalytics</span><span class="toc-tc">8 strats</span></button></li>
-          <li><button onclick="openTab('tab-waystones')"><span>Waystones (Bonus)</span><span class="toc-tc">Externe</span></button></li>
+          <li><button onclick="openTab('tab-waystones')"><span>Waystones Studio</span><span class="toc-tc">Externe</span></button></li>
           <li><button onclick="openTab('tab-tools')"><span>Outils &amp; Sites</span><span class="toc-tc">Liens</span></button></li>
         </ul>
       </div>
@@ -814,15 +757,17 @@
     <!-- CENTER: MAIN TABS + FLAT CONTENT -->
     <main class="center-col">
       <nav class="tabs-bar" aria-label="Onglets">
-        <button class="tab-btn active" data-tab="tab-craft" onclick="openTab('tab-craft')">Craft Tablettes</button>
-        <button class="tab-btn" data-tab="tab-mods" onclick="openTab('tab-mods')">8 Familles &amp; Regex</button>
-        <button class="tab-btn" data-tab="tab-moba" onclick="openTab('tab-moba')">Atlas Mobalytics</button>
-        <button class="tab-btn" data-tab="tab-waystones" onclick="openTab('tab-waystones')">Waystones<span class="tab-ext-tag">Hors vidéo</span></button>
-        <button class="tab-btn" data-tab="tab-tools" onclick="openTab('tab-tools')">Outils</button>
+        <div class="tabs-left">
+          <button class="tab-btn active" data-tab="tab-craft" onclick="openTab('tab-craft')">Craft Tablettes</button>
+          <button class="tab-btn" data-tab="tab-mods" onclick="openTab('tab-mods')">8 Familles &amp; Regex</button>
+          <button class="tab-btn" data-tab="tab-moba" onclick="openTab('tab-moba')">Atlas Mobalytics</button>
+          <button class="tab-btn" data-tab="tab-waystones" onclick="openTab('tab-waystones')">Waystones<span class="tab-ext-tag">Hors vidéo</span></button>
+          <button class="tab-btn" data-tab="tab-tools" onclick="openTab('tab-tools')">Outils</button>
+        </div>
       </nav>
 
       <!-- =============================================================== -->
-      <!-- TAB 1: TUTO CRAFT TABLETTES (VIDEO ARKK)                        -->
+      <!-- TAB 1: TUTO CRAFT TABLETTES (SEUL ONGLET AVEC VIDEO PAR DEFAUT) -->
       <!-- =============================================================== -->
       <div class="tab-panel active" id="tab-craft">
 
@@ -1035,11 +980,10 @@
       </div>
 
       <!-- =============================================================== -->
-      <!-- TAB 2: 8 FAMILLES, BONS/MAUVAIS MODS & GENERATEUR REGEX         -->
+      <!-- TAB 2: 8 FAMILLES & REGEX (PLEINE LARGEUR PAR DEFAUT)           -->
       <!-- =============================================================== -->
       <div class="tab-panel" id="tab-mods">
 
-        <!-- MINI GENERATEUR REGEX TABLETTES (STYLE poe2.re) -->
         <div class="builder-wrap">
           <div class="builder-head">
             <h3>Générateur Regex Tablettes (client EN — Ctrl+F dans le coffre)</h3>
@@ -1070,11 +1014,10 @@
           <div class="mod-checks" id="tab-mod-checks"></div>
         </div>
 
-        <!-- BONS VS MAUVAIS MODS UNIVERSELS -->
         <section class="step-sec">
           <div class="sec-head">
             <h2>Bons Mods vs Mauvais Mods (Règles Universelles 1.0)</h2>
-            <button class="tc" onclick="jumpVideo(2441, '40:41 — Les 8 familles')">▶ 40:41</button>
+            <button class="tc" onclick="jumpVideo(2441, '40:41 — Les 8 familles')">▶ Voir dans la vidéo (40:41)</button>
           </div>
           <div class="split">
             <div class="split-col col-good">
@@ -1102,11 +1045,8 @@
           </div>
         </section>
 
-        <!-- FICHES DES 8 FAMILLES -->
         <section class="step-sec">
-          <div class="sec-head">
-            <h2>Détail des 8 Familles de Tablettes</h2>
-          </div>
+          <div class="sec-head"><h2>Détail des 8 Familles de Tablettes</h2></div>
 
           <div class="sub-bar" id="tablet-filters">
             <button class="sub-btn active" onclick="filterTablets('all', this)">Toutes (8)</button>
@@ -1223,7 +1163,7 @@
       </div>
 
       <!-- =============================================================== -->
-      <!-- TAB 3: ATLAS MOBALYTICS (SCORPIUS 1.0 — 8 VARIANTES)            -->
+      <!-- TAB 3: ATLAS MOBALYTICS (PLEINE LARGEUR)                        -->
       <!-- =============================================================== -->
       <div class="tab-panel" id="tab-moba">
         <section class="step-sec">
@@ -1252,7 +1192,7 @@
             <div class="split">
               <div class="split-col col-good">
                 <h4 class="t-good">1. Early Endgame (ordre Scorpius)</h4>
-                <ol class="list" style="font-size:0.86rem;">
+                <ol class="list" style="font-size:0.88rem;">
                   <li><strong>Essence Dowsing</strong> (Essence utile au build).</li>
                   <li><strong>Divined Blessing : Seeking Shrine</strong> (Rarity).</li>
                   <li>Petits nœuds <strong>Magic / Rare Monsters</strong>.</li>
@@ -1265,7 +1205,7 @@
               </div>
               <div class="split-col col-rare">
                 <h4 class="t-rare">2. Mid Endgame &amp; Nœuds Clés</h4>
-                <ul class="list" style="font-size:0.86rem;">
+                <ul class="list" style="font-size:0.88rem;">
                   <li><strong>The Chosen Path : Essences</strong> (puis modulable).</li>
                   <li><strong>The Journey Ahead : Effectiveness</strong>.</li>
                   <li><strong>Entire Star Cluster</strong> + petits nœuds.</li>
@@ -1370,74 +1310,209 @@
       </div>
 
       <!-- =============================================================== -->
-      <!-- TAB 4: WAYSTONES (HORS VIDEO ARKK — SOURCES EXTERNES)           -->
+      <!-- TAB 4: WAYSTONES STUDIO COMPLET (PLEINE LARGEUR — HORS VIDEO)   -->
       <!-- =============================================================== -->
       <div class="tab-panel" id="tab-waystones">
 
         <div class="note note-ext">
           <strong class="note-label t-ext">Sources externes — Contenu hors vidéo d'Arkk</strong>
-          La vidéo d'Arkk ne couvre que les tablettes. Cet onglet dédié aux <strong>Waystones</strong> (cartes PoE 2) croise :
-          <strong>BawLoch (Maxroll / YouTube 1.0, 19 déc. 2026)</strong>, <strong>Mobalytics Waystone Crafting &amp; Abyss Tierlist</strong>, <strong>Mobalytics Endgame Progression 1.0 (Asmodeus)</strong>, <strong>aer0 (How to Roll Waystones)</strong> et les syntaxes Regex communautaires (<em>Reddit PoE 2 / CFNBoost / poe2.re</em>).
+          La vidéo d'Arkk ne couvre que les tablettes. Tout ce studio <strong>Waystones</strong> croise des guides externes 1.0 :
+          <strong>BawLoch (Maxroll / YouTube 1.0, 19 déc. 2026)</strong>, <strong>Mobalytics — Waystone Crafting &amp; Abyss Mod Tierlist</strong>, <strong>Mobalytics — Endgame Progression 1.0 (Asmodeus)</strong>, <strong>aer0 (How to Roll Waystones)</strong>, <strong>Soawake (1.0 FR)</strong> et les syntaxes Regex communautaires (<em>Reddit PoE 2 / poe2.re / Manual do Exilado</em>).
         </div>
 
-        <!-- MINI GENERATEUR REGEX WAYSTONES (STYLE poe2.re/waystone) -->
+        <!-- OUTIL 1: GENERATEUR REGEX WAYSTONES COMPLET -->
         <div class="builder-wrap">
           <div class="builder-head">
-            <h3>Générateur Regex Waystones (client EN — filtre Safe &amp; Juice)</h3>
+            <h3>1. Générateur Regex Waystones Complet (client EN — Ctrl+F dans le coffre)</h3>
             <div class="tc-row">
-              <button class="mini-btn" onclick="applyWsPreset('standard')">Safe Standard</button>
-              <button class="mini-btn" onclick="applyWsPreset('strict')">Safe Strict</button>
-              <button class="mini-btn" onclick="clearWsBuilder()">Reset</button>
+              <button class="mini-btn" onclick="applyWsPreset('standard')">Preset Standard</button>
+              <button class="mini-btn" onclick="applyWsPreset('strict')">Attack / Herald</button>
+              <button class="mini-btn" onclick="applyWsPreset('es')">ES / Low Regen</button>
+              <button class="mini-btn" onclick="applyWsPreset('caster')">Caster / Cooldown</button>
+              <button class="mini-btn" onclick="clearWsBuilder()">Tout décocher</button>
             </div>
           </div>
 
           <div class="builder-output">
-            <input type="text" id="ws-rx-out" readonly value="" placeholder="Coche les mods à éviter ou chasser…" />
+            <input type="text" id="ws-rx-out" readonly value="" placeholder="Coche des landmines à éviter, des seuils ou des mods à chasser…" />
             <span class="char-count" id="ws-rx-len">0 / 250</span>
             <button class="rx-copy" onclick="copyFromInput('ws-rx-out')">Copier</button>
           </div>
 
-          <div class="split" style="margin: 0;">
+          <!-- Seuils chiffrés rapides -->
+          <div class="thresh-row">
+            <span class="t-info">Seuils min. (optionnel) :</span>
+            <label class="thresh-item">
+              <span>Waystone Drop Chance :</span>
+              <select id="ws-min-drop" onchange="updateWsRegex()">
+                <option value="">Indifférent</option>
+                <option value="chance: \+[1-9]\d\d%">100 %+</option>
+                <option value="chance: \+(1[2-9]\d|[2-9]\d\d)%">120 %+</option>
+                <option value="chance: \+(1[4-9]\d|[2-9]\d\d)%">140 %+</option>
+              </select>
+            </label>
+            <label class="thresh-item">
+              <span>Item Rarity :</span>
+              <select id="ws-min-rar" onchange="updateWsRegex()">
+                <option value="">Indifférent</option>
+                <option value="[7-9]\d+\D{12}r|[1]\d\d+\D{12}r">70 %+</option>
+                <option value="[1]\d\d+\D{12}r">100 %+</option>
+              </select>
+            </label>
+            <label class="thresh-item">
+              <span>Tier :</span>
+              <select id="ws-tier" onchange="updateWsRegex()">
+                <option value="">Tous</option>
+                <option value="tier: 15">Tier 15</option>
+                <option value="tier: 16">Tier 16</option>
+              </select>
+            </label>
+            <label class="thresh-item">
+              <span>Corruption :</span>
+              <select id="ws-corr" onchange="updateWsRegex()">
+                <option value="">Peu importe</option>
+                <option value="corrupted">Corrupted uniquement</option>
+                <option value="!corrupted">Non-corrupted uniquement</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="split-3" style="margin: 0;">
             <div>
-              <div class="rail-block-title"><span class="t-bad">Landmines à ÉVITER (génère un filtre "!")</span></div>
-              <div class="mod-checks" style="grid-template-columns: 1fr;" id="ws-bad-checks"></div>
+              <div class="rail-block-title"><span class="t-bad">Landmines — Dégâts &amp; Sols (!)</span></div>
+              <div class="mod-checks" style="grid-template-columns: 1fr;" id="ws-bad-dmg"></div>
             </div>
             <div>
-              <div class="rail-block-title"><span class="t-good">Mods à CHASSER (optionnel)</span></div>
+              <div class="rail-block-title"><span class="t-bad">Landmines — Survie &amp; Build (!)</span></div>
+              <div class="mod-checks" style="grid-template-columns: 1fr;" id="ws-bad-def"></div>
+            </div>
+            <div>
+              <div class="rail-block-title"><span class="t-good">Mods Rentables à CHASSER</span></div>
               <div class="mod-checks" style="grid-template-columns: 1fr;" id="ws-good-checks"></div>
             </div>
           </div>
         </div>
 
+        <!-- SECTION 2: LES 3 NIVEAUX DE CRAFT WAYSTONES (3 COLONNES PLEINE LARGEUR) -->
         <section class="step-sec">
           <div class="sec-head">
-            <h2>1. Méthode Standard : 6 mods → Filtre Regex → Vaal Orb</h2>
+            <h2>2. Les 3 Méthodes de Craft Waystones (du Sustain au Profit-Craft)</h2>
+            <span class="t-muted" style="font-size:0.8rem;">Rappel : 100 % des mods Waystones sont T1 → jamais de Perfect Orbs</span>
           </div>
-          <ol class="list">
-            <li><strong>Sustain Doryani :</strong> il vend toujours un tier sous ton max complété — garde des backups aux paliers <strong>T6, T11, T14</strong>.</li>
-            <li><strong>Monter à 6 mods :</strong> <span class="t-rare">Alchemy</span> / <span class="t-rare">Regal</span> + <span class="t-curr">Exalted Orbs</span> (jamais de Perfect Orbs, 100 % des mods sont T1).</li>
-            <li><strong>Trio obligatoire pour le Tablet Farming 1.0 (BawLoch) :</strong> ne regarde pas que la Drop Chance ! Vise <span class="t-info">100%+ Waystone Drop Chance</span> + <span class="t-info">29%+ Monster Effectiveness</span> + <span class="t-info">Monster Rarity</span> (dispo à 2–3c en trade).</li>
-            <li><strong><span class="t-bad">Vaal Orb</span> sur tes 6 mods :</strong> peut upgrader en <strong>8 modifiers</strong> (méga loot) ou en <strong>Tier 16</strong> (~1/8, bases <em>ilvl 82 Exceptional</em>). Les T14 servent à traverser l'Atlas.</li>
-          </ol>
+
+          <div class="split-3">
+            <div class="split-col col-good">
+              <h4 class="t-good">A. Sustain &amp; Alch-and-Go (Budget)</h4>
+              <ol class="list" style="font-size:0.86rem;">
+                <li><strong>Doryani :</strong> vend toujours 1 tier sous ton max complété. Garde des backups aux paliers <strong>T6, T11, T14</strong>.</li>
+                <li><strong>Reforge 3-pour-1 :</strong> 3 Waystones du même tier à la <em>Reforging Bench</em> = <strong>1 Waystone du tier supérieur</strong> (ex. 3× T14 → 1× T15).</li>
+                <li><strong>Monter à 6 mods :</strong> <span class="t-rare">Alchemy</span> (ou <em>Regal</em>) + <span class="t-curr">Exalted Orbs</span> jusqu'à 6 mods.</li>
+                <li><strong>Filtre Safe :</strong> colle ton Regex d'exclusion ci-dessus pour écarter les landmines, puis <span class="t-bad">Vaal Orb</span>.</li>
+              </ol>
+            </div>
+
+            <div class="split-col col-info">
+              <h4 class="t-info">B. Tablet Farming 1.0 (BawLoch / Soawake)</h4>
+              <ul class="list" style="font-size:0.86rem;">
+                <li><strong>Piège n°1 :</strong> ne cherche PAS que la <em>Waystone Drop Chance</em>, sinon tes drops de tablettes sont ultra irréguliers (1 puis 12).</li>
+                <li><strong>Trio équilibré obligatoire :</strong> <span class="t-info">100%+ Waystone Drop Chance</span> + <span class="t-info">29%+ Monster Effectiveness</span> + <span class="t-info">Monster Rarity</span> (dispo à 2–3c en trade).</li>
+                <li><strong>Version Juice :</strong> maps corrompues <strong>8 mods</strong> (120%+ Waystone) + <strong>Delirium</strong> (Liquid Emotions) pour gonfler l'Effectiveness.</li>
+                <li><strong>Filtres Trade 1.0 (BawLoch) :</strong>
+                  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACmXLywqDMBCF4Xc56yxU6KJ5lSIS7bQMmAvJZFFC3r0oYqSd3fl-piCJkZygC3wQ9g4aiZYczbwSqtp7gn4UyCcQNIx7QuHFq1DcwljHyyywJkyX-VOsefMyWe_Sqeygh3tVe5-9y437vjs8mkj_b2cWptj0dihzw6Gr230BUziwJ_EAAAA" target="_blank" rel="noopener">Lien Trade #1 ↗</a> •
+                  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACmXLywrCMBCF4Xc56yxswYV5FSllWkcZaC4kk4WEvLu0qC06u_N_TEVW0pJhK0JUCR4WmeeSaFoYzWyeYa8V-owMC_I3GNxlUU4rDG04zApHcTzMH3H0kHl0wedvFQ_bX5rZfAq-7LnrT--eKPH_W_dhFU57Pbf1Xuyq9I3cAAAA" target="_blank" rel="noopener">Lien Trade #2 ↗</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="split-col col-ext">
+              <h4 class="t-ext">C. High-End / Profit-Craft (Mobalytics)</h4>
+              <ol class="list" style="font-size:0.86rem;">
+                <li>Monte une T15 à <strong>6 mods</strong> (Alch + Exalt).</li>
+                <li>Active <span class="t-ext">Omen of Chaotic Rarity</span> + claque <strong>1 seul</strong> <span class="t-curr">Chaos Orb</span> par carte (attention à ne pas en mettre 2).</li>
+                <li>Active <span class="t-ext">Omen of Sinistral Necromancy</span> (garantit un Prefix) + <strong>Preserved Vertebrae</strong> → dévoile au <em>Well of Souls</em> (jackpot : <em>"Area is Overrun by the Abyssal"</em>).</li>
+                <li>Instill <strong>3× Liquid Paranoia</strong> (+% Rare Monsters, meilleur à vendre) ou <strong>3× Liquid Greed</strong> (+% Rarity, top à jouer).</li>
+                <li>Revente visée : <strong>2 à 4 Divines/map</strong> (~73 Exalts de coût moyen). Si mod Abyss faible (Tier C−), claque une <span class="t-bad">Vaal Orb</span>.</li>
+              </ol>
+            </div>
+          </div>
         </section>
 
+        <!-- SECTION 3: ARBRE DE DECISION APRES VAAL ORB -->
         <section class="step-sec">
           <div class="sec-head">
-            <h2>2. Méthode High-End / Profit-Craft (Mobalytics, 2–4 Div/map)</h2>
+            <h2>3. Que faire de ta Waystone après la Vaal Orb ? (Tri &amp; Revente)</h2>
           </div>
-          <ol class="list">
-            <li>Monte la Waystone à <strong>6 mods</strong> (Alch/Exalt).</li>
-            <li>Active <span class="t-ext">Omen of Chaotic Rarity</span> + claque <strong>1 seul</strong> <span class="t-curr">Chaos Orb</span> par carte (attention, n'en mets pas 2).</li>
-            <li>Active <span class="t-ext">Omen of Sinistral Necromancy</span> (force un Prefix) + <strong>Preserved Vertebrae</strong> → dévoile au <em>Well of Souls</em> (jackpot : <em>"Area is Overrun by the Abyssal"</em>).</li>
-            <li>Instill <strong>3× Liquid Paranoia</strong> (+% Rare Monsters, meilleur pour vendre) ou <strong>3× Liquid Greed</strong> (+% Rarity, top à jouer).</li>
-            <li>Si le mod Abyss est faible (Tier C−), claque une <span class="t-bad">Vaal Orb</span> pour tenter un T16 / reforge.</li>
-          </ol>
+
+          <div class="ws-decision">
+            <div class="ws-case c-rare">
+              <strong class="t-rare">Upgrade en Tier 16 (~1 chance / 8)</strong>
+              <p><strong>Garde ou vends très cher !</strong> Les T16 font tomber des bases <em>ilvl 82 Exceptional</em> qui se vendent à prix d'or. Idéal sur tes meilleures maps juicées / boss.</p>
+            </div>
+            <div class="ws-case c-good">
+              <strong class="t-good">Passe en 8 Modifiers</strong>
+              <p><strong>Jackpot de farm.</strong> Enorme multiplicateur d'Effectiveness, Rarity et Waystone Drop Chance. Si 120–140%+ Drop Chance ou 40–50%+ Effectiveness : joue-la ou revends-la cher.</p>
+            </div>
+            <div class="ws-case c-info">
+              <strong class="t-info">Reste T15 (6 mods)</strong>
+              <p><strong>Pain quotidien.</strong> Vérifie qu'elle passe ton Regex Safe : si oui, lance-la direct en mapping classique ou en Tablet Farming.</p>
+            </div>
+            <div class="ws-case c-bad">
+              <strong class="t-bad">Downgrade en T14 ou Landmine</strong>
+              <p><strong>Ne jette pas les T14 :</strong> utilise-les comme <em>travel maps</em> rapides pour traverser l'Atlas vers les Citadelles / Biomes. Revends les T15 landmines en bulk aux builds immunisés.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: REPERES DE VALEUR & DISTILLATION -->
+        <section class="step-sec">
+          <div class="sec-head">
+            <h2>4. Repères de Valeur (Quoi vendre vs jouer) &amp; Distillation</h2>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Stat / Élément</th><th>Seuil notable</th><th>Pourquoi ça vaut cher / Usage</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="t-info">Waystone Drop Chance</strong></td>
+                <td><code>120–140 %+</code></td>
+                <td>Scale directement le drop de <strong>Tablettes</strong>, fragments de boss et Lineage Supports (Citadelles / Anomaly).</td>
+              </tr>
+              <tr>
+                <td><strong class="t-info">Monster Effectiveness</strong></td>
+                <td><code>35–50 %+</code></td>
+                <td>Multiplicateur clé des drops globaux et de la régularité en Tablet Farming (se vend 50c → 1+ Div à 50%+).</td>
+              </tr>
+              <tr>
+                <td><strong class="t-rare">Item Rarity + Abyss Overrun</strong></td>
+                <td><code>70–100 %+</code> + Abyss</td>
+                <td>Combo roi du profit-craft Mobalytics (2–4 Divines pièce avec 3× Liquid Paranoia).</td>
+              </tr>
+              <tr>
+                <td><strong>3× Liquid Paranoia</strong></td>
+                <td>Instill Delirium</td>
+                <td>Ajoute <code>+% Rare Monsters</code> + Deliriousness (meilleure liquidité à la revente).</td>
+              </tr>
+              <tr>
+                <td><strong>3× Liquid Greed</strong></td>
+                <td>Instill Delirium</td>
+                <td>Ajoute <code>+% Rarity of Items</code> + Deliriousness (excellent pour jouer soi-même).</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="t-muted" style="font-size: 0.82rem; margin-top: 0.6rem;">
+            Pour des filtres Regex encore plus détaillés (tous les mods exacts, Vendor PNJ, Reliques) :
+            <a href="https://poe2.re/waystone" target="_blank" rel="noopener">poe2.re/waystone ↗</a> •
+            <a href="https://poe2.re/vendor" target="_blank" rel="noopener">poe2.re/vendor ↗</a> •
+            <a href="https://mobalytics.gg/poe-2/guides/waystone-abyss-modifier-tier-list" target="_blank" rel="noopener">Mobalytics Waystone Abyss Tierlist ↗</a>
+          </p>
         </section>
 
       </div>
 
       <!-- =============================================================== -->
-      <!-- TAB 5: OUTILS & LIENS 1.0                                       -->
+      <!-- TAB 5: OUTILS & LIENS 1.0 (PLEINE LARGEUR)                      -->
       <!-- =============================================================== -->
       <div class="tab-panel" id="tab-tools">
         <section class="step-sec">
@@ -1455,7 +1530,7 @@
           <div class="sec-head"><h2>Trade, Price-Check &amp; Strats 1.0</h2></div>
           <ul class="tool-list">
             <li><a href="https://kvan7.github.io/Exiled-Exchange-2/download" target="_blank" rel="noopener">Exiled Exchange 2</a><span>Overlay indispensable pour price-check en 1 raccourci</span></li>
-            <li><a href="https://www.pathofexile.com/trade2" target="_blank" rel="noopener">Trade Officiel PoE 2</a><span>Achat bulk de tablettes et vérification des prix</span></li>
+            <li><a href="https://www.pathofexile.com/trade2" target="_blank" rel="noopener">Trade Officiel PoE 2</a><span>Achat bulk de tablettes/waystones et vérification des prix</span></li>
             <li><a href="https://mobalytics.gg/poe-2/atlas-trees/all-mechanics-farming-strategy" target="_blank" rel="noopener">Mobalytics — All Mechanics 1.0</a><span>8 variantes Atlas + Google Sheet de profits réels (Scorpius)</span></li>
             <li><a href="https://maxroll.gg/poe2/currency/tablet-farming-strategy" target="_blank" rel="noopener">Maxroll — Tablet Farming 1.0</a><span>Guide complet Irradiated + Atlas Tree (BawLoch)</span></li>
             <li><a href="https://farmofexile.com/poe2" target="_blank" rel="noopener">Farm of Exile</a><span>Comparatif strats 1.0 avec Complexité (/5) et Div/h live</span></li>
@@ -1466,13 +1541,14 @@
       </div>
     </main>
 
-    <!-- RIGHT: BIGGER VIDEO PLAYER + LIVE FR SUBTITLES DIRECTLY BELOW -->
-    <aside class="right-rail">
+    <!-- RIGHT: VIDEO + LIVE FR SUBTITLES (VISIBLE SUR CRAFT TABLETTES, MASQUE SUR LES AUTRES ONGLETS) -->
+    <aside class="right-rail" id="right-rail">
       <div class="video-bar">
         <span><strong>Arkk</strong> — Patch 1.0 (54 min)</span>
         <div class="video-bar-btns">
           <button class="mini-btn" onclick="jumpVideo(320, '05:20 — Début réel')">05:20</button>
           <a class="tc-yt" id="yt-direct-link" href="https://www.youtube.com/watch?v=i7YMUfhvgjs" target="_blank" rel="noopener">YouTube ↗</a>
+          <button class="mini-btn hidden" id="close-video-btn" onclick="toggleForceVideo(false)" title="Masquer la vidéo sur cet onglet">✕</button>
         </div>
       </div>
 
@@ -1521,23 +1597,56 @@
     let autoScrollEnabled = true;
     let subFontSize = 1.06;
     let syncTimer = null;
+    let activeTab = 'tab-craft';
+    let forceVideoOnOtherTab = false;
+
+    const TAB_SUBTITLES = {
+      'tab-craft': 'Tuto Tablettes pas à pas (vidéo Arkk + suivi FR live)',
+      'tab-mods': 'Encyclopédie des 8 familles, bons/mauvais mods & Regex 1.0',
+      'tab-moba': 'Stratégies Atlas 1.0 — Mobalytics (Scorpius)',
+      'tab-waystones': 'Studio Waystones 1.0 — Regex, Craft & Tri (sources externes)',
+      'tab-tools': 'Boîte à outils & ressources PoE 2 (1.0)'
+    };
 
     // =========================================================================
-    // 1. TABS & NAVIGATION
+    // 1. TABS & DYNAMIC VIDEO VISIBILITY
     // =========================================================================
+    function updateVideoLayout() {
+      const showVideo = (activeTab === 'tab-craft') || forceVideoOnOtherTab;
+      const layout = document.getElementById('main-layout');
+      layout.classList.toggle('no-video', !showVideo);
+
+      document.getElementById('btn-skip-intro').classList.toggle('hidden', !showVideo);
+      document.getElementById('wide-btn').classList.toggle('hidden', !showVideo);
+      document.getElementById('show-video-btn').classList.toggle('hidden', showVideo || activeTab !== 'tab-mods');
+      document.getElementById('close-video-btn').classList.toggle('hidden', activeTab === 'tab-craft');
+      document.getElementById('topbar-sub').textContent = TAB_SUBTITLES[activeTab] || '';
+    }
+
     function openTab(tabId) {
+      activeTab = tabId;
+      forceVideoOnOtherTab = false;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      updateVideoLayout();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function goToSection(tabId, sectionId) {
+      activeTab = tabId;
+      forceVideoOnOtherTab = false;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      updateVideoLayout();
       setTimeout(() => {
         const el = document.getElementById(sectionId);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 25);
+    }
+
+    function toggleForceVideo(show) {
+      forceVideoOnOtherTab = !!show;
+      updateVideoLayout();
     }
 
     function openMobaTab(paneId, btn) {
@@ -1560,7 +1669,7 @@
     }
 
     // =========================================================================
-    // 2. MINI REGEX BUILDER — TABLETTES (style poe2.re/tablet)
+    // 2. MINI REGEX BUILDER — TABLETTES
     // =========================================================================
     const TAB_MODS = {
       common: [
@@ -1665,52 +1774,73 @@
     function clearTabBuilder() { renderTabBuilder(false); }
 
     // =========================================================================
-    // 3. MINI REGEX BUILDER — WAYSTONES (style poe2.re/waystone)
+    // 3. GENERATEUR REGEX WAYSTONES COMPLET (3 COLONNES + SEUILS)
     // =========================================================================
-    const WS_BAD = [
-      { id: 'bur', label: 'Burning Ground', token: 'f bur', std: true, strict: true },
-      { id: 'ew',  label: 'Elemental Weakness', token: 'l w', std: true, strict: true },
-      { id: 'rec', label: 'Less Recovery Rate (Life/ES)', token: 's r', std: true, strict: true },
-      { id: 'pen', label: 'Elemental Penetration', token: 'al r', std: true, strict: true },
-      { id: 'max', label: '-% Max Elemental Res', token: '% max', std: true, strict: true },
-      { id: 'cd',  label: 'Less Cooldown Recovery', token: 'coold', std: false, strict: true },
-      { id: 'ail', label: 'Ailment Threshold', token: 'ail', std: false, strict: true },
-      { id: 'eva', label: 'Evasive Monsters', token: 'evasive', std: false, strict: true },
-      { id: 'tc',  label: 'Temporal Chains', token: 'temporal', std: false, strict: false }
-    ];
-    const WS_GOOD = [
-      { id: 'r70', label: 'Rarity of Items > 70%', token: '[7-9]\\d+\\D{12}r|[1]\\d\\d+\\D{12}r' },
-      { id: 'pck', label: 'Increased Monster Packs', token: 'ber of monster p' },
-      { id: 'rmd', label: 'Rare Monsters +1 Modifier', token: 'tional mod' },
-      { id: 'eff', label: 'Monster Effectiveness', token: 'effectiveness' }
+    const WS_BAD_DMG = [
+      { id: 'bur',  label: 'Burning Ground', hint: 'DoT au sol violent', token: 'f bur', presets: ['standard','strict','es','caster'] },
+      { id: 'pen',  label: 'Elemental Penetration', hint: 'Ignore une partie des res', token: 'al r', presets: ['standard','strict','es','caster'] },
+      { id: 'max',  label: '-% Max Elemental Res', hint: 'Très dangereux sur les boss', token: '% max', presets: ['standard','strict','es','caster'] },
+      { id: 'ew',   label: 'Elemental Weakness', hint: 'Malédiction -res', token: 'l w', presets: ['standard','strict','es','caster'] },
+      { id: 'crit', label: 'Monster Critical Strike', hint: 'One-shots imprévus', token: 'critical', presets: ['strict','es'] },
+      { id: 'ext',  label: 'Monsters deal Extra Elem Dmg', hint: 'Gros burst élémentaire', token: 'as extra', presets: [] },
+      { id: 'chg',  label: 'Chilled Ground', hint: 'Ralentit le clear', token: 'chilled g', presets: [] }
     ];
 
+    const WS_BAD_DEF = [
+      { id: 'rec',  label: 'Less Recovery Rate (Life/ES)', hint: 'Tue la regen / leech / ES', token: 's r', presets: ['standard','strict','es','caster'] },
+      { id: 'cd',   label: 'Less Cooldown Recovery', hint: 'Casse les skills à CD', token: 'coold', presets: ['caster'] },
+      { id: 'ail',  label: 'Ailment Threshold', hint: 'Bloque Freeze / Shock / Herald', token: 'ail', presets: ['strict'] },
+      { id: 'eva',  label: 'Evasive Monsters', hint: 'Pénible pour Attack / Accuracy', token: 'evasive', presets: ['strict'] },
+      { id: 'tc',   label: 'Temporal Chains', hint: 'Ralentissement permanent', token: 'temporal', presets: ['caster'] },
+      { id: 'arm',  label: 'Less Armour / Evasion', hint: 'Casse les défenses physiques', token: 'less armour|less evasion', presets: [] },
+      { id: 'esr',  label: 'Slower ES Recharge', hint: 'Pénible sur builds pur ES', token: 'recharge', presets: ['es'] }
+    ];
+
+    const WS_GOOD = [
+      { id: 'eff',  label: 'Monster Effectiveness', hint: 'Indispensable en Tablet Farm 1.0', token: 'effectiveness' },
+      { id: 'pck',  label: 'Increased Monster Packs', hint: 'Plus de densité = plus de loot', token: 'ber of monster p' },
+      { id: 'rmd',  label: 'Rare Monsters +1 Modifier', hint: 'Plus de drops sur les Rares', token: 'tional mod' },
+      { id: 'mrar', label: 'Monster Rarity', hint: 'Trio BawLoch Tablet Farm', token: 'monster rarity' },
+      { id: 'aby',  label: 'Overrun by the Abyssal', hint: 'Jackpot Well of Souls', token: 'overrun' },
+      { id: 'deli', label: 'Delirious (Instilled)', hint: 'Cartes déjà distillées', token: 'delirious' }
+    ];
+
+    function renderWsGroup(items, containerId, kindClass) {
+      const wrap = document.getElementById(containerId);
+      items.forEach(m => {
+        const lbl = document.createElement('label');
+        lbl.className = 'mod-chk ' + kindClass;
+        const checked = m.presets && m.presets.includes('standard') ? 'checked' : '';
+        lbl.innerHTML = `<input type="checkbox" data-ws-id="${m.id}" value="${m.token}" ${checked} /><span>${m.label}<small>${m.hint}</small></span>`;
+        lbl.querySelector('input').addEventListener('change', updateWsRegex);
+        wrap.appendChild(lbl);
+      });
+    }
+
     function initWsBuilder() {
-      const badWrap = document.getElementById('ws-bad-checks');
-      const goodWrap = document.getElementById('ws-good-checks');
-      WS_BAD.forEach(m => {
-        const lbl = document.createElement('label');
-        lbl.className = 'mod-chk is-bad';
-        lbl.innerHTML = `<input type="checkbox" data-ws-bad="${m.id}" value="${m.token}" ${m.std ? 'checked' : ''} /><span>${m.label}</span>`;
-        lbl.querySelector('input').addEventListener('change', updateWsRegex);
-        badWrap.appendChild(lbl);
-      });
-      WS_GOOD.forEach(m => {
-        const lbl = document.createElement('label');
-        lbl.className = 'mod-chk is-good';
-        lbl.innerHTML = `<input type="checkbox" data-ws-good="${m.id}" value="${m.token}" /><span>${m.label}</span>`;
-        lbl.querySelector('input').addEventListener('change', updateWsRegex);
-        goodWrap.appendChild(lbl);
-      });
+      renderWsGroup(WS_BAD_DMG, 'ws-bad-dmg', 'is-bad');
+      renderWsGroup(WS_BAD_DEF, 'ws-bad-def', 'is-bad');
+      renderWsGroup(WS_GOOD, 'ws-good-checks', 'is-good');
       updateWsRegex();
     }
 
     function updateWsRegex() {
-      const bads = Array.from(document.querySelectorAll('#ws-bad-checks input:checked')).map(i => i.value);
+      const bads = Array.from(document.querySelectorAll('#ws-bad-dmg input:checked, #ws-bad-def input:checked')).map(i => i.value);
       const goods = Array.from(document.querySelectorAll('#ws-good-checks input:checked')).map(i => i.value);
+      const minDrop = document.getElementById('ws-min-drop').value;
+      const minRar = document.getElementById('ws-min-rar').value;
+      const tier = document.getElementById('ws-tier').value;
+      const corr = document.getElementById('ws-corr').value;
+
       const parts = [];
       if (bads.length) parts.push(`"!${bads.join('|')}"`);
+      if (corr === '!corrupted') parts.push(`"!corrupted"`);
+      else if (corr === 'corrupted') parts.push(`"corrupted"`);
+      if (tier) parts.push(`"${tier}"`);
+      if (minDrop) parts.push(`"${minDrop}"`);
+      if (minRar) parts.push(`"${minRar}"`);
       if (goods.length) parts.push(`"${goods.join('|')}"`);
+
       const out = parts.join(' ');
       document.getElementById('ws-rx-out').value = out;
       const lenEl = document.getElementById('ws-rx-len');
@@ -1719,15 +1849,20 @@
     }
 
     function applyWsPreset(mode) {
-      WS_BAD.forEach(m => {
-        const cb = document.querySelector(`input[data-ws-bad="${m.id}"]`);
-        if (cb) cb.checked = mode === 'strict' ? m.strict : m.std;
+      [...WS_BAD_DMG, ...WS_BAD_DEF].forEach(m => {
+        const cb = document.querySelector(`input[data-ws-id="${m.id}"]`);
+        if (cb) cb.checked = m.presets.includes(mode);
       });
       updateWsRegex();
+      showToast(`Preset Waystone appliqué : ${mode}`);
     }
 
     function clearWsBuilder() {
-      document.querySelectorAll('#ws-bad-checks input, #ws-good-checks input').forEach(cb => cb.checked = false);
+      document.querySelectorAll('#ws-bad-dmg input, #ws-bad-def input, #ws-good-checks input').forEach(cb => cb.checked = false);
+      document.getElementById('ws-min-drop').value = '';
+      document.getElementById('ws-min-rar').value = '';
+      document.getElementById('ws-tier').value = '';
+      document.getElementById('ws-corr').value = '';
       updateWsRegex();
     }
 
@@ -1862,6 +1997,11 @@
     };
 
     function jumpVideo(seconds, label) {
+      // Si l'utilisateur clique un timecode depuis "8 Familles", on réaffiche la vidéo à droite
+      if (activeTab !== 'tab-craft') {
+        forceVideoOnOtherTab = true;
+        updateVideoLayout();
+      }
       document.getElementById('yt-direct-link').href = `https://www.youtube.com/watch?v=${VIDEO_ID}&t=${seconds}s`;
       setActiveSegment(findSegmentForTime(seconds), true);
 
@@ -1965,6 +2105,7 @@
     setActiveSegment(0, false);
     renderTabBuilder(true);
     initWsBuilder();
+    updateVideoLayout();
   </script>
 </body>
 </html>
