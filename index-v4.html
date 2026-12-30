@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoE 2 (1.0) — Tablet Crafting, Atlas &amp; Waystones</title>
+  <meta name="description" content="Guide minimaliste et complet PoE 2 Patch 1.0 : Tablet Crafting pas à pas (vidéo Arkk + suivi FR live), générateur Regex façon poe2.re, Atlas Mobalytics et Waystones." />
+  <meta name="theme-color" content="#141518" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PoE 2 (1.0) — Tablet Crafting, Atlas & Waystones" />
+  <meta property="og:description" content="Tuto pas à pas niveau zéro + vidéo Arkk avec suivi live FR, générateur Regex intégré (Tablettes & Waystones) et strats Mobalytics 1.0." />
+  <meta property="og:image" content="https://i.ytimg.com/vi/i7YMUfhvgjs/maxresdefault.jpg" />
+
+  <script type="text/javascript" nonce="b4153a558f694144979ebaf6eda" src="//local.adguard.org?ts=1798616802386&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAzMzg3ZGMzOTEzY2M3N2ExMDAwNjYzZDhlZTZiZThhNDA0YTQ2NjI3ODMxYjJiNGISCxIHEOGnsuDDEBgB%26filename%3Dindex-v4.html%26opi%3D103135050&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="b4153a558f694144979ebaf6eda" src="//local.adguard.org?ts=1798616802386&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.ep7CWHnK7KHcJXjLJu2cLA&amp;type=user-script"></script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23141518'/%3E%3Cpolygon points='32,10 54,32 32,54 10,32' fill='none' stroke='%23d4b886' stroke-width='4'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #111214;
+      --bg-alt: #16181c;
+      --bg-input: #0c0d0f;
+      --hover: #1e2026;
+      --line: #272930;
+      --line-strong: #3a3d47;
+
+      --text: #e4e4e7;
+      --muted: #9ca3af;
+      --dim: #6b7280;
+
+      /* Semantic PoE text colors ONLY */
+      --poe-normal: #f4f4f5;
+      --poe-magic: #8899ff;
+      --poe-rare: #facc15;
+      --poe-unique: #f59e0b;
+      --poe-curr: #d4b886;
+      --poe-good: #4ade80;
+      --poe-bad: #f87171;
+      --poe-info: #7dd3fc;
+      --poe-ext: #c084fc;
+
+      --sub-size: 1.06rem;
+      --right-col: clamp(470px, 39vw, 700px);
+    }
+
+    body.video-wide {
+      --right-col: clamp(540px, 46vw, 840px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 15px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--poe-curr); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    code {
+      font-size: 0.88em;
+      background: var(--bg-input);
+      padding: 0.08rem 0.32rem;
+      border-radius: 3px;
+      color: #d4d4d8;
+    }
+
+    /* Semantic text classes — clean, no bloated badges */
+    .t-normal { color: var(--poe-normal); font-weight: 600; }
+    .t-magic  { color: var(--poe-magic);  font-weight: 600; }
+    .t-rare   { color: var(--poe-rare);   font-weight: 600; }
+    .t-curr   { color: var(--poe-curr);   font-weight: 600; }
+    .t-good   { color: var(--poe-good);   font-weight: 600; }
+    .t-bad    { color: var(--poe-bad);    font-weight: 600; }
+    .t-info   { color: var(--poe-info);   font-weight: 600; }
+    .t-ext    { color: var(--poe-ext);    font-weight: 600; }
+    .t-muted  { color: var(--muted); }
+
+    /* TOP BAR — FLAT & MINIMAL (poe2.re style) */
+    .topbar {
+      width: 100%;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--line);
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--poe-normal);
+      letter-spacing: -0.01em;
+    }
+    .brand span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .btn {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      padding: 0.34rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .btn:hover { background: var(--hover); border-color: var(--poe-curr); text-decoration: none; }
+    .btn-primary { border-color: var(--poe-curr); color: var(--poe-curr); }
+
+    /* FULL-WIDTH 16:9 3-COLUMN GRID */
+    .layout {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 215px minmax(0, 1fr) var(--right-col);
+      min-height: calc(100vh - 48px);
+      align-items: start;
+    }
+
+    /* LEFT RAIL — FLAT SIDEBAR */
+    .left-rail {
+      position: sticky;
+      top: 0;
+      height: calc(100vh - 48px);
+      overflow-y: auto;
+      border-right: 1px solid var(--line);
+      padding: 0.9rem 0.75rem 1.5rem;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .rail-block-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--dim);
+      margin-bottom: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .prog-track {
+      height: 5px;
+      background: var(--bg-input);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 0.35rem;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--poe-good);
+      transition: width 0.2s;
+    }
+    .prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 1px; }
+    .toc-list button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 0.28rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .toc-list button:hover { background: var(--hover); color: var(--text); }
+    .toc-tc { font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--dim); flex-shrink: 0; }
+
+    .kbd-list { list-style: none; font-size: 0.75rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.3rem; }
+    .kbd-list li { display: flex; justify-content: space-between; gap: 0.4rem; }
+    kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text);
+      background: var(--bg-alt);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      padding: 0.04rem 0.3rem;
+      white-space: nowrap;
+    }
+
+    /* CENTER COLUMN — FLAT EDITORIAL / TOOL STYLE */
+    .center-col {
+      min-width: 0;
+      padding: 0 1.4rem 3rem;
+    }
+
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.15rem;
+      padding-top: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      padding: 0.5rem 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      margin-bottom: -1px;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--poe-normal); border-bottom-color: var(--poe-curr); }
+    .tab-ext-tag { font-size: 0.7rem; color: var(--poe-ext); font-weight: 600; margin-left: 0.25rem; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* FLAT SECTIONS WITH HAIRLINE SEPARATORS (NO HEAVY BOXES) */
+    .step-sec {
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 3.4rem;
+    }
+    .step-sec:first-child { padding-top: 0.2rem; }
+    .step-sec:last-child { border-bottom: 0; }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+    }
+    .sec-head h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--poe-normal);
+    }
+    .sec-num {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--poe-curr);
+      margin-right: 0.4rem;
+      font-weight: 600;
+    }
+
+    /* Discrete inline timecode buttons */
+    .tc-row { display: inline-flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .tc {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--poe-curr);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 0.12rem 0.44rem;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .tc:hover { background: var(--hover); border-color: var(--poe-curr); }
+    .tc-yt { font-size: 0.72rem; color: var(--dim); }
+    .tc-yt:hover { color: var(--text); }
+
+    p { margin-bottom: 0.55rem; font-size: 0.93rem; }
+    p:last-child { margin-bottom: 0; }
+
+    ul.list, ol.list {
+      margin: 0.4rem 0 0.6rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.36rem;
+      font-size: 0.92rem;
+    }
+    li::marker { color: var(--dim); }
+
+    /* Minimal left-accent notes (no full frames) */
+    .note {
+      border-left: 2px solid var(--line-strong);
+      padding: 0.35rem 0 0.35rem 0.85rem;
+      margin: 0.75rem 0;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .note-warn { border-left-color: var(--poe-bad); }
+    .note-info { border-left-color: var(--poe-info); }
+    .note-good { border-left-color: var(--poe-good); }
+    .note-ext  { border-left-color: var(--poe-ext); }
+    .note strong.note-label { display: block; margin-bottom: 0.15rem; font-size: 0.86rem; }
+
+    /* TL;DR quick strip */
+    details.tldr {
+      border-bottom: 1px solid var(--line);
+      padding: 0.45rem 0 0.65rem;
+      margin-bottom: 0.8rem;
+    }
+    details.tldr summary {
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--poe-curr);
+      user-select: none;
+    }
+    details.tldr .tldr-body {
+      margin-top: 0.55rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.65;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Two-column clean split (no heavy card chrome) */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 0.7rem 0;
+    }
+    .split-col {
+      border-top: 2px solid var(--line);
+      padding-top: 0.55rem;
+    }
+    .split-col.col-good { border-top-color: var(--poe-good); }
+    .split-col.col-rare { border-top-color: var(--poe-rare); }
+    .split-col.col-bad  { border-top-color: var(--poe-bad); }
+    .split-col h4 { font-size: 0.88rem; margin-bottom: 0.35rem; }
+
+    /* Simple inline checkbox */
+    .chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chk input { width: 15px; height: 15px; accent-color: var(--poe-good); cursor: pointer; }
+    .chk.done { color: var(--dim); text-decoration: line-through; }
+
+    /* Clean flat tables */
+    table { width: 100%; border-collapse: collapse; margin: 0.65rem 0; font-size: 0.87rem; }
+    th, td { text-align: left; padding: 0.48rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+
+    /* Flat Regex Bar (poe2.re style) */
+    .rx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      background: var(--bg-input);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 0.42rem 0.65rem;
+      margin: 0.4rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--poe-info);
+      overflow-x: auto;
+    }
+    .rx-row.rx-bad { color: var(--poe-bad); }
+    .rx-row code { background: transparent; padding: 0; color: inherit; white-space: nowrap; }
+    .rx-copy {
+      flex-shrink: 0;
+      background: var(--bg-alt);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .rx-copy:hover { border-color: var(--poe-curr); color: var(--poe-curr); }
+
+    /* MINI INTERACTIVE REGEX BUILDER (poe2.re inspired) */
+    .builder-wrap {
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.1rem;
+    }
+    .builder-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .builder-head h3 { font-size: 0.9rem; font-weight: 700; color: var(--poe-normal); }
+    .builder-output {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-input);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 0.45rem 0.65rem;
+      margin-bottom: 0.7rem;
+    }
+    .builder-output input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      color: var(--poe-rare);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      min-width: 0;
+    }
+    .char-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .char-count.over { color: var(--poe-bad); font-weight: 700; }
+
+    .mod-checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.28rem 0.8rem;
+      margin-top: 0.45rem;
+    }
+    .mod-chk {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0.14rem 0;
+      user-select: none;
+    }
+    .mod-chk:hover { color: var(--text); }
+    .mod-chk input { margin-top: 3px; accent-color: var(--poe-curr); cursor: pointer; flex-shrink: 0; }
+    .mod-chk.is-suffix span { color: var(--poe-rare); }
+    .mod-chk.is-bad span { color: var(--poe-bad); }
+    .mod-chk.is-good span { color: var(--poe-good); }
+
+    /* Sub-tabs (Families & Mobalytics) */
+    .sub-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-bottom: 0.85rem;
+    }
+    .sub-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 0.26rem 0.62rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-btn:hover { color: var(--text); border-color: var(--line-strong); }
+    .sub-btn.active { border-color: var(--poe-curr); color: var(--poe-curr); background: var(--hover); }
+
+    .fam-entry {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .fam-entry:last-child { border-bottom: 0; }
+    .fam-entry.hidden { display: none; }
+    .fam-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .fam-head h3 { font-size: 0.98rem; font-weight: 700; color: var(--poe-normal); }
+    .fam-note { font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-left: 0.4rem; }
+
+    .moba-pane { display: none; }
+    .moba-pane.active { display: block; }
+
+    /* Tools flat list */
+    .tool-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .tool-list li {
+      border-bottom: 1px solid var(--line);
+      padding: 0.55rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.3rem 1rem;
+    }
+    .tool-list li:last-child { border-bottom: 0; }
+    .tool-list a { font-weight: 600; font-size: 0.92rem; }
+    .tool-list span { font-size: 0.83rem; color: var(--muted); }
+
+    /* RIGHT RAIL — BIGGER VIDEO PLAYER + CLEAN LIVE FR SUBTITLES BELOW */
+    .right-rail {
+      position: sticky;
+      top: 0;
+      height: calc(100vh - 48px);
+      border-left: 1px solid var(--line);
+      background: var(--bg-alt);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.42rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--muted);
+      gap: 0.5rem;
+    }
+    .video-bar strong { color: var(--text); font-weight: 600; }
+    .video-bar-btns { display: flex; align-items: center; gap: 0.35rem; }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+      flex-shrink: 0;
+    }
+    .video-frame-wrap iframe,
+    .video-frame-wrap #yt-player-slot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* LIVE FR SUBTITLE AREA (BELOW VIDEO, MINIMAL & VERY READABLE) */
+    .sub-area {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 200px;
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+    }
+    .sub-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--bg);
+    }
+    .sub-toolbar-left { display: flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--text); }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--poe-good); display: inline-block; }
+
+    .sub-now {
+      padding: 0.8rem 0.9rem;
+      background: #14161a;
+      border-bottom: 1px solid var(--line-strong);
+      flex-shrink: 0;
+    }
+    .sub-now-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+    .sub-now-title {
+      font-size: calc(var(--sub-size) * 0.9);
+      font-weight: 700;
+      color: var(--poe-rare);
+    }
+    .sub-now-tc {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--poe-curr);
+      flex-shrink: 0;
+    }
+    .sub-now-text {
+      font-size: var(--sub-size);
+      color: #ffffff;
+      line-height: 1.48;
+    }
+
+    .sub-list {
+      flex: 1;
+      overflow-y: auto;
+    }
+    .sub-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 0.55rem 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--muted);
+      display: block;
+    }
+    .sub-item:hover { background: var(--hover); color: var(--text); }
+    .sub-item.active {
+      background: #1b1e25;
+      border-left: 3px solid var(--poe-curr);
+      padding-left: calc(0.85rem - 3px);
+      color: var(--text);
+    }
+    .sub-item-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      margin-bottom: 0.15rem;
+    }
+    .sub-item-tc {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--poe-curr);
+      flex-shrink: 0;
+    }
+    .sub-item-title { font-size: calc(var(--sub-size) * 0.82); font-weight: 600; color: var(--text); }
+    .sub-item-body { font-size: calc(var(--sub-size) * 0.8); line-height: 1.42; color: var(--muted); }
+    .sub-item.active .sub-item-body { color: #e4e4e7; }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      font-size: 0.71rem;
+      padding: 0.14rem 0.42rem;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mini-btn:hover, .mini-btn.active { border-color: var(--poe-curr); color: var(--poe-curr); }
+
+    #toast {
+      position: fixed;
+      bottom: 1.2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      background: #1f222a;
+      border: 1px solid var(--poe-curr);
+      color: var(--text);
+      padding: 0.5rem 0.95rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.18s ease;
+      z-index: 9999;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #2f323b; }
+    ::-webkit-scrollbar-thumb:hover { background: #4a4e5c; }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .layout { grid-template-columns: minmax(0, 1fr) clamp(400px, 42vw, 560px); }
+      .left-rail { display: none; }
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .right-rail { position: static; height: auto; border-left: 0; border-bottom: 1px solid var(--line); order: -1; }
+      .sub-area { max-height: 380px; }
+      .center-col { padding: 0 1rem 2rem; }
+      .tabs-bar { position: static; }
+    }
+    @media (max-width: 620px) {
+      .split { grid-template-columns: 1fr; gap: 0.8rem; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .topbar, .left-rail, .right-rail, .tabs-bar, .sub-bar, .rx-copy, .builder-wrap, #toast { display: none !important; }
+      .layout { display: block; }
+      .tab-panel, .moba-pane { display: block !important; }
+      .fam-entry.hidden { display: block !important; }
+      .t-normal, .t-magic, .t-rare, .t-curr, .t-good, .t-bad, .t-info, .t-ext, p, li, td, th, h2, h3 { color: #111 !important; }
+      .rx-row { background: #f4f4f5 !important; color: #111 !important; border: 1px solid #999 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MINIMAL TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <h1>PoE 2 (1.0) — Tablet Crafting, Atlas &amp; Waystones</h1>
+      <span>Compagnon vidéo Arkk (54 min) + Mobalytics + Regex</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-primary" onclick="jumpVideo(320, '05:20 — Les 3 Piliers')">▶ Démarrer à 05:20</button>
+      <button class="btn" id="wide-btn" onclick="toggleVideoWidth()">↔ Vidéo : Normale</button>
+      <button class="btn" onclick="copyPageUrl()">Copier le lien</button>
+      <button class="btn" onclick="window.print()">PDF</button>
+    </div>
+  </header>
+
+  <!-- 3-COLUMN FULL 16:9 LAYOUT -->
+  <div class="layout">
+
+    <!-- LEFT: SOMMAIRE + CHECKLIST + RACCOURCIS -->
+    <aside class="left-rail">
+      <div>
+        <div class="rail-block-title">
+          <span>Session Craft</span>
+          <button class="mini-btn" onclick="resetProgress()">Reset</button>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="progress-fill"></div></div>
+        <div class="prog-meta">
+          <span id="progress-text">0 / 7 étapes</span>
+          <span id="progress-pct">0 %</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="rail-block-title"><span>Tuto Tablettes (Arkk)</span></div>
+        <ul class="toc-list">
+          <li><button onclick="goToSection('tab-craft','prerequis')"><span>Prérequis 1.0</span><span class="toc-tc">00:00</span></button></li>
+          <li><button onclick="goToSection('tab-craft','anatomie')"><span>00. Prefixes / Suffixes</span><span class="toc-tc">07:30</span></button></li>
+          <li><button onclick="goToSection('tab-craft','etape-0')"><span>01. Trier l'existant</span><span class="toc-tc">09:40</span></button></li>
+          <li><button onclick="goToSection('tab-craft','etape-1')"><span>02. Transmutation</span><span class="toc-tc">11:29</span></button></li>
+          <li><button onclick="goToSection('tab-craft','etape-2')"><span>03. Augmentation</span><span class="toc-tc">15:44</span></button></li>
+          <li><button onclick="goToSection('tab-craft','etape-3')"><span>04. Regal vs Alchemy</span><span class="toc-tc">19:20</span></button></li>
+          <li><button onclick="goToSection('tab-craft','etape-4')"><span>05. Filtre &amp; Finition</span><span class="toc-tc">23:00</span></button></li>
+          <li><button onclick="goToSection('tab-craft','etape-6')"><span>06. Price-Check &amp; Shop</span><span class="toc-tc">27:35</span></button></li>
+          <li><button onclick="goToSection('tab-craft','etape-7')"><span>07. Reforge 3-pour-1</span><span class="toc-tc">34:31</span></button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="rail-block-title"><span>Onglets</span></div>
+        <ul class="toc-list">
+          <li><button onclick="openTab('tab-mods')"><span>8 Familles &amp; Regex</span><span class="toc-tc">40:41</span></button></li>
+          <li><button onclick="openTab('tab-moba')"><span>Atlas Mobalytics</span><span class="toc-tc">8 strats</span></button></li>
+          <li><button onclick="openTab('tab-waystones')"><span>Waystones (Bonus)</span><span class="toc-tc">Externe</span></button></li>
+          <li><button onclick="openTab('tab-tools')"><span>Outils &amp; Sites</span><span class="toc-tc">Liens</span></button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="rail-block-title"><span>Raccourcis en jeu</span></div>
+        <ul class="kbd-list">
+          <li><span>Spam une orb</span><kbd>Shift + Clic</kbd></li>
+          <li><span>Coller Regex coffre</span><kbd>Ctrl + F</kbd></li>
+          <li><span>Voir Prefixes / Rolls</span><kbd>Alt</kbd></li>
+          <li><span>Limite Regex coffre</span><kbd>250 car.</kbd></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- CENTER: MAIN TABS + FLAT CONTENT -->
+    <main class="center-col">
+      <nav class="tabs-bar" aria-label="Onglets">
+        <button class="tab-btn active" data-tab="tab-craft" onclick="openTab('tab-craft')">Craft Tablettes</button>
+        <button class="tab-btn" data-tab="tab-mods" onclick="openTab('tab-mods')">8 Familles &amp; Regex</button>
+        <button class="tab-btn" data-tab="tab-moba" onclick="openTab('tab-moba')">Atlas Mobalytics</button>
+        <button class="tab-btn" data-tab="tab-waystones" onclick="openTab('tab-waystones')">Waystones<span class="tab-ext-tag">Hors vidéo</span></button>
+        <button class="tab-btn" data-tab="tab-tools" onclick="openTab('tab-tools')">Outils</button>
+      </nav>
+
+      <!-- =============================================================== -->
+      <!-- TAB 1: TUTO CRAFT TABLETTES (VIDEO ARKK)                        -->
+      <!-- =============================================================== -->
+      <div class="tab-panel active" id="tab-craft">
+
+        <details class="tldr">
+          <summary>Mémo rapide (TL;DR 15 sec pour tes prochaines sessions)</summary>
+          <div class="tldr-body">
+            1. 1 onglet = 1 famille → filtre l'existant → mets les bons hits à DROITE de l'inventaire.<br>
+            2. Blanc → <span class="t-magic">Transmute</span> → filtre → <span class="t-magic">Augment</span> → filtre.<br>
+            3. Bonnes bleues (droite) : <span class="t-good">Regal + Exalt</span> | Mauvaises bleues (coffre) : <span class="t-rare">Alchemy</span> (reroll 4 mods).<br>
+            4. Filtre les Rares → bons au MILIEU → price-check (sans mods morts) → 1 onglet Shop par famille.<br>
+            5. Briques → <strong>Reforging Bench (3:1)</strong> → ID <strong>Doryani</strong> → <span class="t-curr">Exalt</span> les 3 mods → refiltre en boucle.
+          </div>
+        </details>
+
+        <section class="step-sec" id="prerequis">
+          <div class="sec-head">
+            <h2><span class="sec-num">⚡</span>Avant de cliquer : Prérequis &amp; Règles d'Or (1.0)</h2>
+            <div class="tc-row">
+              <button class="tc" onclick="jumpVideo(0, '00:00 — Intro')">▶ 00:00</button>
+              <button class="tc" onclick="jumpVideo(320, '05:20 — Les 3 Piliers')">▶ 05:20</button>
+            </div>
+          </div>
+
+          <p>
+            Dans l'intro (<button class="tc" onclick="jumpVideo(0, '00:00 — Intro')">▶ 00:00</button>), Arkk explique que le <strong>Tablet Crafting</strong> est rentable du jour 1 à la fin de la ligue : une bonne Ritual se vend <strong>14–17 Divines</strong> et les jackpots montent à <strong>50–100+ Divines</strong>. Saute <code>02:04 → 05:19</code> (présentation de sa chaîne) et attaque aux <strong>3 Piliers</strong> (<button class="tc" onclick="jumpVideo(320, '05:20 — Les 3 Piliers')">▶ 05:20</button>) : <strong>Crafter/Recycler</strong>, <strong>Price-check/Vendre</strong>, <strong>Connaître les mods</strong>.
+          </p>
+
+          <div class="note note-warn">
+            <strong class="note-label t-bad">Prérequis Atlas 1.0 obligatoire (vérifié Mobalytics 29 déc. 2026)</strong>
+            Pour que tes tablettes Rare puissent monter à <strong>4 modifiers</strong>, il te faut impérativement les 2 nœuds Atlas : <strong>Reverse Transcription</strong> (<em>+1 modifier sur Tablettes</em>) et <strong>Partial Translation</strong> (<em>+1 modifier sur Tablettes</em>, via l'Arbiter). Sans eux, tu restes bloqué à 2–3 mods.
+          </div>
+
+          <div class="note note-info">
+            <strong class="note-label t-info">JAMAIS de Greater ou Perfect Currency sur les tablettes</strong>
+            Sur PoE 2, <strong>100 % des mods de tablettes sont Tier 1 (ilvl 1)</strong>. Les <em>Greater / Perfect Orbs</em> ne filtrent que les bas tiers : les utiliser dessus est de la perte sèche. Utilise uniquement les Orbs de base : <span class="t-magic">Transmutation</span>, <span class="t-magic">Augmentation</span>, <span class="t-rare">Regal</span>, <span class="t-rare">Alchemy</span>, <span class="t-curr">Exalted</span>.
+          </div>
+        </section>
+
+        <section class="step-sec" id="anatomie">
+          <div class="sec-head">
+            <h2><span class="sec-num">00</span>Anatomie : Familles, Prefixes &amp; Suffixes</h2>
+            <div class="tc-row">
+              <button class="tc" onclick="jumpVideo(377, '06:17 — Démo en jeu')">▶ 06:17</button>
+              <button class="tc" onclick="jumpVideo(450, '07:30 — Prefixes vs Suffixes')">▶ 07:30</button>
+              <a class="tc-yt" href="https://www.youtube.com/watch?v=i7YMUfhvgjs&t=450s" target="_blank" rel="noopener">↗ YT</a>
+            </div>
+          </div>
+
+          <p>Arkk fait toute sa démo en direct sur des <strong>Temple Tablets</strong>, mais la procédure est <strong>identique pour les 8 familles</strong> (Temple, Abyss, Breach, Ritual, Delirium, Expedition, Irradiated, Overseer).</p>
+
+          <table>
+            <thead>
+              <tr><th>Slot</th><th>Max</th><th>Contenu</th><th>Rôle dans le prix</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Prefixes</strong></td>
+                <td>2</td>
+                <td><strong>Communs partout</strong> : <span class="t-info">Monster Effectiveness</span>, <span class="t-info">Rare Monsters</span>, <span class="t-info">Monster Rarity</span>, <span class="t-info">Rarity of Items</span>, <span class="t-info">Waystone Quantity</span>, Pack Size, XP…</td>
+                <td>Multiplient la valeur d'un bon Suffixe (ou valent cher en duo sur Irradiated / Abyss / Breach).</td>
+              </tr>
+              <tr>
+                <td><strong>Suffixes</strong></td>
+                <td>2</td>
+                <td><strong>Propres à la mécanique</strong> (<span class="t-rare">Additional Crystal</span>, <span class="t-rare">Reroll Favours</span>, <span class="t-rare">Verisium Remnant</span>…) + <span class="t-rare">+1 Additional Random Map Modifier</span>.</td>
+                <td><strong>90 % des jackpots à plusieurs Divines viennent d'ici.</strong></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="t-muted" style="font-size: 0.86rem;">
+            Couleurs : <span class="t-normal">Blanc = Normal (0 mod)</span> • <span class="t-magic">Bleu = Magic (1–2 mods)</span> • <span class="t-rare">Jaune = Rare (3–4 mods)</span>. Maintiens <code>Alt</code> pour vérifier la qualité du <strong>roll</strong> (ex. <code>9%</code> sur <code>5–10%</code>).
+          </p>
+        </section>
+
+        <section class="step-sec" id="etape-0">
+          <div class="sec-head">
+            <h2><span class="sec-num">01</span>Trier &amp; Sécuriser les pépites déjà dans ton coffre</h2>
+            <div class="tc-row">
+              <button class="tc" onclick="jumpVideo(580, '09:40 — Trier l\'existant')">▶ 09:40</button>
+              <a class="tc-yt" href="https://www.youtube.com/watch?v=i7YMUfhvgjs&t=580s" target="_blank" rel="noopener">↗ YT</a>
+            </div>
+          </div>
+          <ol class="list">
+            <li>Rassemble <strong>une seule famille</strong> de tablettes dans un onglet.</li>
+            <li>Avant de cliquer quoi que ce soit, colle tes mots-clés / Regex dans <em>Highlight Items</em> (<code>Ctrl+F</code> en bas du coffre).</li>
+            <li>Sur l'exemple Temple, Arkk repère déjà 1 tablette avec <code>14% Effectiveness</code> + <span class="t-rare">+1 random modifier</span>.</li>
+            <li><strong>Réflexe vital :</strong> déplace immédiatement chaque pépite dans la <strong>partie droite de ton inventaire</strong> pour la protéger de tes clics en masse.</li>
+          </ol>
+          <label class="chk"><input type="checkbox" data-step="step1" /><span>Existant trié et pépites mises à droite de l'inventaire.</span></label>
+        </section>
+
+        <section class="step-sec" id="etape-1">
+          <div class="sec-head">
+            <h2><span class="sec-num">02</span>Normal → Magic (Orb of Transmutation) + Filtre #1</h2>
+            <div class="tc-row">
+              <button class="tc" onclick="jumpVideo(689, '11:29 — Transmutation')">▶ 11:29</button>
+              <button class="tc" onclick="jumpVideo(827, '13:47 — Filtre #1')">▶ 13:47</button>
+              <a class="tc-yt" href="https://www.youtube.com/watch?v=i7YMUfhvgjs&t=689s" target="_blank" rel="noopener">↗ YT</a>
+            </div>
+          </div>
+          <ol class="list">
+            <li>Tape <code>normal</code> dans la recherche du coffre pour surligner toutes les tablettes <span class="t-normal">blanches (0 mod)</span>.</li>
+            <li>Maintiens <code>Shift</code> et passe tes <span class="t-magic">Orbs of Transmutation</span> dessus → elles passent toutes <span class="t-magic">Magic (bleues, 1 mod)</span>.</li>
+            <li><strong>Filtre #1 (<button class="tc" onclick="jumpVideo(827, '13:47 — Filtre #1')">▶ 13:47</button>) :</strong> relance ton filtre / Regex. Arkk chope direct une <code>9% Additional Crystal</code> à ~32 Chaos (1,1–1,2 Div) et la sort à droite de son inventaire.</li>
+          </ol>
+          <label class="chk"><input type="checkbox" data-step="step2" /><span>Blanches passées en Magic (Transmutation) et bons hits extraits.</span></label>
+        </section>
+
+        <section class="step-sec" id="etape-2">
+          <div class="sec-head">
+            <h2><span class="sec-num">03</span>Ajouter le 2e mod (Orb of Augmentation) + Filtre #2</h2>
+            <div class="tc-row">
+              <button class="tc" onclick="jumpVideo(944, '15:44 — Augmentation')">▶ 15:44</button>
+              <button class="tc" onclick="jumpVideo(1052, '17:32 — Filtre #2')">▶ 17:32</button>
+              <a class="tc-yt" href="https://www.youtube.com/watch?v=i7YMUfhvgjs&t=944s" target="_blank" rel="noopener">↗ YT</a>
+            </div>
+          </div>
+          <ol class="list">
+            <li>Prends tes <span class="t-magic">Orbs of Augmentation</span> : le jeu encadre automatiquement les bleues qui n'ont encore qu'1 mod.</li>
+            <li>Clique dessus pour les monter à <strong>2 modifiers</strong>, relance ton filtre (<button class="tc" onclick="jumpVideo(1052, '17:32 — Filtre #2')">▶ 17:32</button>) et sors les nouveaux hits à droite.</li>
+          </ol>
+          <div class="note">
+            <strong class="note-label t-curr">Temps vs Profit (<button class="tc" onclick="jumpVideo(1094, '18:14 — Ignorer Tier B/C')">▶ 18:14</button>)</strong>
+            Arkk conseille d'<strong>ignorer les petits mods Tier B/C</strong> (3 Chaos) : pendant que tu vends des broutilles, tu ne farmes pas et tu ne craftes pas de gros billets.
+          </div>
+          <label class="chk"><input type="checkbox" data-step="step3" /><span>Toutes les bleues à 2 mods (Augmentation) et jackpots mis de côté.</span></label>
+        </section>
+
+        <section class="step-sec" id="etape-3">
+          <div class="sec-head">
+            <h2><span class="sec-num">04</span>Le Moment Clé : Regal Orb vs Orb of Alchemy</h2>
+            <div class="tc-row">
+              <button class="tc" onclick="jumpVideo(1160, '19:20 — Regal vs Alchemy')">▶ 19:20</button>
+              <button class="tc" onclick="jumpVideo(1272, '21:12 — Bulk Alchemy')">▶ 21:12</button>
+              <a class="tc-yt" href="https://www.youtube.com/watch?v=i7YMUfhvgjs&t=1160s" target="_blank" rel="noopener">↗ YT</a>
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="split-col col-good">
+              <h4 class="t-good">Bonnes bleues (à droite de l'inventaire)</h4>
+              <p>Utilise <span class="t-rare">Regal Orb</span> puis <span class="t-curr">Exalted Orb</span>.</p>
+              <p class="t-muted" style="font-size:0.86rem;">La <strong>Regal</strong> garde tes bons mods et passe en Rare (3 mods). L'<strong>Exalt</strong> remplit le 4e slot.</p>
+            </div>
+            <div class="split-col col-rare">
+              <h4 class="t-rare">Mauvaises bleues (restées dans le coffre)</h4>
+              <p>Utilise <span class="t-rare">Orb of Alchemy</span> directement dessus.</p>
+              <p class="t-muted" style="font-size:0.86rem;">Sur PoE 2, l'<strong>Alchemy</strong> sur du Magic <strong>efface les 2 mods pourris</strong> et tire <strong>4 mods neufs</strong> : un 2e essai complet pour 1 Alch.</p>
+            </div>
+          </div>
+
+          <p><strong>Action (<button class="tc" onclick="jumpVideo(1272, '21:12 — Bulk Alchemy')">▶ 21:12</button>) :</strong> passe ton stack d'<span class="t-rare">Orbs of Alchemy</span> sur tout l'onglet de mauvaises bleues → elles passent toutes en <span class="t-rare">Rare (jaunes, 4 mods)</span>.</p>
+          <label class="chk"><input type="checkbox" data-step="step4" /><span>Mauvaises bleues du coffre passées à l'Alchemy (4 mods).</span></label>
+        </section>
+
+        <section class="step-sec" id="etape-4">
+          <div class="sec-head">
+            <h2><span class="sec-num">05</span>Filtrer les Rares (Faux positifs) &amp; Finir les Magic</h2>
+            <div class="tc-row">
+              <button class="tc" onclick="jumpVideo(1380, '23:00 — Filtrer Rares')">▶ 23:00</button>
+              <button class="tc" onclick="jumpVideo(1578, '26:18 — Finir Magic')">▶ 26:18</button>
+              <a class="tc-yt" href="https://www.youtube.com/watch?v=i7YMUfhvgjs&t=1380s" target="_blank" rel="noopener">↗ YT</a>
+            </div>
+          </div>
+          <ol class="list">
+            <li><strong>Filtre #3 (<button class="tc" onclick="jumpVideo(1380, '23:00 — Filtre #3')">▶ 23:00</button>) :</strong> relance ta recherche / Regex sur les Rares. Attention aux <strong>faux positifs</strong> sur un mot simple : vérifie toujours au survol avant de sortir les bonnes Rares au <strong>milieu de ton inventaire</strong>.</li>
+            <li><strong>Finir les Magic de droite (<button class="tc" onclick="jumpVideo(1547, '25:47 — Finir Magic')">▶ 25:47</button>) :</strong> vérifie qu'elles ont 2 mods (sinon <span class="t-magic">Augmentation</span>), puis <span class="t-rare">Regal Orb</span> <em>(lapsus d'Arkk à 26:23 qui dit Augmentation au lieu d'Alchemy)</em>, puis <span class="t-curr">Exalted Orb</span> pour le 4e mod.</li>
+          </ol>
+          <label class="chk"><input type="checkbox" data-step="step5" /><span>Bonnes Rares au milieu et Magic de droite finies (Augment → Regal → Exalt).</span></label>
+        </section>
+
+        <section class="step-sec" id="etape-6">
+          <div class="sec-head">
+            <h2><span class="sec-num">06</span>Price-Check, Organisation du Shop &amp; 3 Paliers de Prix</h2>
+            <div class="tc-row">
+              <button class="tc" onclick="jumpVideo(1655, '27:35 — Shop')">▶ 27:35</button>
+              <button class="tc" onclick="jumpVideo(1860, '31:00 — Paliers prix')">▶ 31:00</button>
+              <a class="tc-yt" href="https://www.youtube.com/watch?v=i7YMUfhvgjs&t=1655s" target="_blank" rel="noopener">↗ YT</a>
+            </div>
+          </div>
+          <ul class="list">
+            <li><strong>1 onglet Shop = 1 famille (<button class="tc" onclick="jumpVideo(1655, '27:35 — Window Shopping')">▶ 27:35</button>) :</strong> un acheteur qui vient pour 1 tablette fait souvent du <em>window shopping</em> et en achète plusieurs d'un coup.</li>
+            <li><strong>Méthode anti-oubli (<button class="tc" onclick="jumpVideo(1729, '28:49 — Anti-oubli')">▶ 28:49</button>) :</strong> price-check 1 tablette → pose-la aussitôt dans ton onglet Shop → suivante.</li>
+            <li><strong>Ne coche PAS les mods morts (<button class="tc" onclick="jumpVideo(1811, '30:11 — Cocher les bons mods')">▶ 30:11</button>) :</strong> coche uniquement le jackpot + les vrais bons mods (<em>Effectiveness, Rare Monsters, Rarity</em>). Décoche <span class="t-bad">Gold / XP inutile</span> sinon tu vois de faux prix à 18 Div qui ne partiront jamais.</li>
+            <li><strong>3 paliers de prix (<button class="tc" onclick="jumpVideo(1860, '31:00 — 3 paliers')">▶ 31:00</button>) :</strong> marché à 3–4 Div → démarre à <strong>5 Div</strong> → baisse à <strong>4 Div</strong> après quelques heures → descends à <strong>3 Div</strong> pour liquider.</li>
+          </ul>
+          <label class="chk"><input type="checkbox" data-step="step6" /><span>Tablettes price-checkées (sans mods morts) et listées dans un onglet dédié.</span></label>
+        </section>
+
+        <section class="step-sec" id="etape-7">
+          <div class="sec-head">
+            <h2><span class="sec-num">07</span>Recycler les Briques en 3-pour-1 (Reforging Bench)</h2>
+            <div class="tc-row">
+              <button class="tc" onclick="jumpVideo(2071, '34:31 — Recyclage')">▶ 34:31</button>
+              <button class="tc" onclick="jumpVideo(2233, '37:13 — Exalt 3 mods')">▶ 37:13</button>
+              <a class="tc-yt" href="https://www.youtube.com/watch?v=i7YMUfhvgjs&t=2071s" target="_blank" rel="noopener">↗ YT</a>
+            </div>
+          </div>
+          <ol class="list">
+            <li>Ramasse toutes les briques restantes et file à la <strong>Reforging Bench / Forge Master's Bench</strong>.</li>
+            <li><strong>3 tablettes de la même famille → Reforge</strong> → 1 tablette Rare non identifiée toute neuve.</li>
+            <li>Identifie tout en 1 clic chez <strong>Doryani</strong>, remets dans le coffre et relance ton filtre (<button class="tc" onclick="jumpVideo(2187, '36:27 — Doryani')">▶ 36:27</button>).</li>
+            <li><strong>Astuce en or (<button class="tc" onclick="jumpVideo(2233, '37:13 — Exalt 3 mods')">▶ 37:13</button>) :</strong> beaucoup sortent à <strong>3 mods</strong> → passe une <span class="t-curr">Exalted Orb</span> dessus et refiltre (Arkk chope un nouveau jackpot sur ce 4e mod à <code>37:53</code>).</li>
+            <li>Boucle jusqu'à n'avoir plus que 1 ou 2 tablettes.</li>
+          </ol>
+          <label class="chk"><input type="checkbox" data-step="step7" /><span>Briques recyclées en 3-pour-1, identifiées chez Doryani, Exalt les 3 mods et refiltrées.</span></label>
+        </section>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB 2: 8 FAMILLES, BONS/MAUVAIS MODS & GENERATEUR REGEX         -->
+      <!-- =============================================================== -->
+      <div class="tab-panel" id="tab-mods">
+
+        <!-- MINI GENERATEUR REGEX TABLETTES (STYLE poe2.re) -->
+        <div class="builder-wrap">
+          <div class="builder-head">
+            <h3>Générateur Regex Tablettes (client EN — Ctrl+F dans le coffre)</h3>
+            <div class="tc-row">
+              <button class="mini-btn" onclick="applyTabPreset()">Preset Jackpots</button>
+              <button class="mini-btn" onclick="clearTabBuilder()">Tout décocher</button>
+              <a class="tc-yt" href="https://manualdoexilado.com/en/path-of-exile-2-tablet-regex/" target="_blank" rel="noopener">Version FR ↗</a>
+            </div>
+          </div>
+
+          <div class="sub-bar" id="builder-fam-bar">
+            <button class="sub-btn active" onclick="selectBuilderFam('ritual', this)">Ritual</button>
+            <button class="sub-btn" onclick="selectBuilderFam('abyss', this)">Abyss</button>
+            <button class="sub-btn" onclick="selectBuilderFam('breach', this)">Breach</button>
+            <button class="sub-btn" onclick="selectBuilderFam('expedition', this)">Expedition</button>
+            <button class="sub-btn" onclick="selectBuilderFam('temple', this)">Temple</button>
+            <button class="sub-btn" onclick="selectBuilderFam('delirium', this)">Delirium</button>
+            <button class="sub-btn" onclick="selectBuilderFam('irradiated', this)">Irradiated</button>
+            <button class="sub-btn" onclick="selectBuilderFam('overseer', this)">Overseer</button>
+          </div>
+
+          <div class="builder-output">
+            <input type="text" id="tab-rx-out" readonly value="" placeholder="Coche des mods ci-dessous…" />
+            <span class="char-count" id="tab-rx-len">0 / 250</span>
+            <button class="rx-copy" onclick="copyFromInput('tab-rx-out')">Copier</button>
+          </div>
+
+          <div class="mod-checks" id="tab-mod-checks"></div>
+        </div>
+
+        <!-- BONS VS MAUVAIS MODS UNIVERSELS -->
+        <section class="step-sec">
+          <div class="sec-head">
+            <h2>Bons Mods vs Mauvais Mods (Règles Universelles 1.0)</h2>
+            <button class="tc" onclick="jumpVideo(2441, '40:41 — Les 8 familles')">▶ 40:41</button>
+          </div>
+          <div class="split">
+            <div class="split-col col-good">
+              <h4 class="t-good">Bons mods partout (à garder / PC)</h4>
+              <ul class="list">
+                <li><span class="t-rare">Map has 1–2 additional random Map modifiers</span> (n°1 absolu)</li>
+                <li><span class="t-rare">1 additional Rogue Exile</span></li>
+                <li><span class="t-info">10–15% Monster Effectiveness</span></li>
+                <li><span class="t-info">% Rare Monsters</span> / <span class="t-info">% Monster Rarity</span> / <span class="t-info">Rarity of Items</span></li>
+                <li><span class="t-info">30–40% Quantity of Waystones</span> (roi sur Irradiated)</li>
+                <li>Pack Size (Ritual / Breach / Delirium)</li>
+              </ul>
+            </div>
+            <div class="split-col col-bad">
+              <h4 class="t-bad">Mauvais mods / pièges (à ignorer ou décocher au PC)</h4>
+              <ul class="list">
+                <li><span class="t-bad">Increased Gold found</span> (remplace du vrai loot !)</li>
+                <li><span class="t-bad">Delirium fog duration / dissipate slower</span></li>
+                <li><span class="t-bad">Rare Chests / Magic Monsters seuls</span></li>
+                <li><span class="t-bad">XP gain</span> (sauf Abyss / Overseer leveling)</li>
+                <li><span class="t-bad">Breach "+1" Rare</span> (il faut le roll <strong>2</strong>)</li>
+                <li><span class="t-bad">Essences / Summoning Circles seuls</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- FICHES DES 8 FAMILLES -->
+        <section class="step-sec">
+          <div class="sec-head">
+            <h2>Détail des 8 Familles de Tablettes</h2>
+          </div>
+
+          <div class="sub-bar" id="tablet-filters">
+            <button class="sub-btn active" onclick="filterTablets('all', this)">Toutes (8)</button>
+            <button class="sub-btn" onclick="filterTablets('ritual', this)">Ritual</button>
+            <button class="sub-btn" onclick="filterTablets('abyss', this)">Abyss</button>
+            <button class="sub-btn" onclick="filterTablets('breach', this)">Breach</button>
+            <button class="sub-btn" onclick="filterTablets('expedition', this)">Expedition</button>
+            <button class="sub-btn" onclick="filterTablets('temple', this)">Temple</button>
+            <button class="sub-btn" onclick="filterTablets('delirium', this)">Delirium</button>
+            <button class="sub-btn" onclick="filterTablets('irradiated', this)">Irradiated</button>
+            <button class="sub-btn" onclick="filterTablets('overseer', this)">Overseer</button>
+          </div>
+
+          <article class="fam-entry" data-family="ritual">
+            <div class="fam-head">
+              <h3>Ritual <span class="fam-note t-good">Roi des jackpots (10–18+ Div)</span></h3>
+              <button class="tc" onclick="jumpVideo(2699, '44:59 — Ritual')">▶ 44:59</button>
+            </div>
+            <ul class="list">
+              <li><strong>Set 1 (Omens / T0 Uniques) :</strong> <span class="t-rare">Reroll Favours 1–3 additional times</span> (jackpot absolu), <span class="t-rare">Increased chance to be Omens</span> (50%+), <span class="t-info">Deferring / Rerolling reduced Tribute</span>.</li>
+              <li><strong>Set 2 (Extraction) :</strong> <span class="t-info">Increased Tribute gained</span>, Revived monsters Magic/Rare. <span class="t-bad">Éviter :</span> Reappearing sooner seul, Prefixes sans suffixe Ritual.</li>
+              <li><strong>Astuce 1.0 :</strong> si tu roll <code>+1/+2 rerolls</code> avec un 2e bon suffixe Ritual → <span class="t-curr">Divine Orb</span> pour le monter à <strong>+3</strong>.</li>
+            </ul>
+            <div class="rx-row"><code>"allo|l fa|ndo"</code><button class="rx-copy" onclick="copyRegex('&quot;allo|l fa|ndo&quot;')">Copier Jackpots</button></div>
+            <div class="rx-row"><code>"rri" "^rer"</code><button class="rx-copy" onclick="copyRegex('&quot;rri&quot; &quot;^rer&quot;')">Copier Combo Tribute</button></div>
+          </article>
+
+          <article class="fam-entry" data-family="abyss">
+            <div class="fam-head">
+              <h3>Abyss <span class="fam-note t-good">Top Méta 1.0 (Omen of Light 12–15 Div)</span></h3>
+              <button class="tc" onclick="jumpVideo(2958, '49:18 — Abyss')">▶ 49:18</button>
+            </div>
+            <ul class="list">
+              <li><strong>Suffixes T1 :</strong> <span class="t-rare">Abyssal Depths</span>, <span class="t-rare">Effectiveness per closed Pit (jusqu'à 100%)</span>, <span class="t-rare">20–40% chance for 4 additional Abysses</span>, Rare monsters from Abysses.</li>
+              <li><strong>Leveling 95–100 :</strong> <span class="t-info">Increased XP</span> + <span class="t-info">Additional Shrines</span> se vendent aussi très bien.</li>
+            </ul>
+            <div class="rx-row"><code>"nh|t,|ead|four|ndo"</code><button class="rx-copy" onclick="copyRegex('&quot;nh|t,|ead|four|ndo&quot;')">Copier Regex Abyss</button></div>
+          </article>
+
+          <article class="fam-entry" data-family="breach">
+            <div class="fam-head">
+              <h3>Breach <span class="fam-note t-good">Top Profit / Group Play</span></h3>
+              <button class="tc" onclick="jumpVideo(2594, '43:14 — Breach')">▶ 43:14</button>
+            </div>
+            <ul class="list">
+              <li><strong>Jackpot :</strong> <span class="t-rare">Unstable Breaches spawn 2 additional Rare monsters</span> (roll <strong>2</strong> obligatoire ; <span class="t-bad">roll 1 faible</span>).</li>
+              <li><strong>Double Effectiveness :</strong> <span class="t-info">Monsters Effectiveness</span> + <span class="t-rare">Rare Breach Monsters Effectiveness</span> (prix x2 à x4). Bonus : <span class="t-info">50%+ Hiveblood / Wombgifts</span>.</li>
+            </ul>
+            <div class="rx-row"><code>"2\(.*wh|(5\d|60)\(.*eb|(5\d|60)\(.*ts f"</code><button class="rx-copy" onclick="copyRegex('&quot;2\\(.*wh|(5\\d|60)\\(.*eb|(5\\d|60)\\(.*ts f&quot;')">Copier Regex Breach</button></div>
+          </article>
+
+          <article class="fam-entry" data-family="expedition">
+            <div class="fam-head">
+              <h3>Expedition <span class="fam-note t-good">Gros billets (jusqu'à 100+ Div)</span></h3>
+              <button class="tc" onclick="jumpVideo(2877, '47:57 — Expedition')">▶ 47:57</button>
+            </div>
+            <ul class="list">
+              <li><strong>Jackpot :</strong> <span class="t-rare">+30–40% Surpassing Chance Additional Verisium Remnant</span> (vaut cher dès qu'il est couplé à Verisium Sentry / Effectiveness / Rare Monsters).</li>
+              <li><strong>Combos 1.0 :</strong> <span class="t-rare">Boss encased in ice</span> + <span class="t-rare">Unique +1 Rare mod</span>, ou <span class="t-rare">Buried Strongboxes</span> + <span class="t-rare">Azmeri Spirit</span>.</li>
+            </ul>
+            <div class="rx-row"><code>"ndo|ant$"</code><button class="rx-copy" onclick="copyRegex('&quot;ndo|ant$&quot;')">Copier Verisium</button></div>
+            <div class="rx-row"><code>"nca|^uniq"</code><button class="rx-copy" onclick="copyRegex('&quot;nca|^uniq&quot;')">Copier Boss de Glace</button></div>
+          </article>
+
+          <article class="fam-entry" data-family="temple">
+            <div class="fam-head">
+              <h3>Temple <span class="fam-note t-info">La plus simple à trier</span></h3>
+              <button class="tc" onclick="jumpVideo(2674, '44:34 — Temple')">▶ 44:34</button>
+            </div>
+            <ul class="list">
+              <li><strong>Jackpots :</strong> <span class="t-rare">5–10% Additional Crystal from Vaal Beacons</span> (5% vs 10% = +1 Div d'écart) ou <span class="t-rare">+1 random modifier</span>. Niche : Unique +1 Rare mod + Vaal Beacon Unique.</li>
+              <li><strong>Tout le reste :</strong> Reforge 3-pour-1 direct.</li>
+            </ul>
+            <div class="rx-row"><code>"o g|^uniq|ndo"</code><button class="rx-copy" onclick="copyRegex('&quot;o g|^uniq|ndo&quot;')">Copier Regex Temple</button></div>
+          </article>
+
+          <article class="fam-entry" data-family="delirium">
+            <div class="fam-head">
+              <h3>Delirium <span class="fam-note">Combos / vendre blanc si flemme</span></h3>
+              <button class="tc" onclick="jumpVideo(2482, '41:22 — Delirium')">▶ 41:22</button>
+            </div>
+            <ul class="list">
+              <li><strong>Combos :</strong> <span class="t-rare">Simulacrum Splinters stack size</span> + <span class="t-rare">Fracturing Mirrors</span> + <span class="t-rare">Unique Boss</span> + <span class="t-rare">Mirror Shards</span> + Effectiveness / Pack Size. <span class="t-bad">Ignore la durée du brouillard.</span></li>
+              <li><strong>Astuce flemme 1.0 :</strong> bases blanches déjà très chères et longues à price-check → vends-les brutes.</li>
+            </ul>
+            <div class="rx-row"><code>"nh|nco|har|ndo"</code><button class="rx-copy" onclick="copyRegex('&quot;nh|nco|har|ndo&quot;')">Copier Solo</button></div>
+            <div class="rx-row"><code>"fra" "tac"</code><button class="rx-copy" onclick="copyRegex('&quot;fra&quot; &quot;tac&quot;')">Copier Mirrors+Splinters</button></div>
+          </article>
+
+          <article class="fam-entry" data-family="irradiated">
+            <div class="fam-head">
+              <h3>Irradiated <span class="fam-note t-info">Alch &amp; Go / Tablet Farming 1.0</span></h3>
+              <button class="tc" onclick="jumpVideo(3108, '51:48 — Irradiated')">▶ 51:48</button>
+            </div>
+            <ul class="list">
+              <li><strong>À vendre :</strong> <span class="t-rare">+1 random modifier</span> + <span class="t-info">Effectiveness / Rare Monsters / Monster Rarity / Rarity of Items / 18%+ XP</span>.</li>
+              <li><strong>À jouer soi-même (Tablet Farm) :</strong> <span class="t-info">30–40% Quantity of Waystones</span> + <span class="t-info">10–15% Effectiveness</span>.</li>
+            </ul>
+            <div class="rx-row"><code>"ndo|^monsters h|r of ra|wayst"</code><button class="rx-copy" onclick="copyRegex('&quot;ndo|^monsters h|r of ra|wayst&quot;')">Copier Regex Irradiated</button></div>
+          </article>
+
+          <article class="fam-entry" data-family="overseer">
+            <div class="fam-head">
+              <h3>Overseer <span class="fam-note">Niche Leveling / Shrines</span></h3>
+              <button class="tc" onclick="jumpVideo(3172, '52:52 — Overseer')">▶ 52:52</button>
+            </div>
+            <ul class="list">
+              <li><strong>Exclusivité :</strong> seule tablette pouvant roll <span class="t-rare">2 Additional Shrines</span> (leveling 95–100) + <strong>Double XP</strong> (Map XP + Boss XP) + <span class="t-rare">+1 random modifier</span>.</li>
+            </ul>
+            <div class="rx-row"><code>"ndo|2.*shrine|experi"</code><button class="rx-copy" onclick="copyRegex('&quot;ndo|2.*shrine|experi&quot;')">Copier Regex Overseer</button></div>
+          </article>
+        </section>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB 3: ATLAS MOBALYTICS (SCORPIUS 1.0 — 8 VARIANTES)            -->
+      <!-- =============================================================== -->
+      <div class="tab-panel" id="tab-moba">
+        <section class="step-sec">
+          <div class="sec-head">
+            <h2>Stratégies Atlas 1.0 — Mobalytics (Scorpius, màj 29 déc. 2026)</h2>
+            <a class="tc-yt" href="https://mobalytics.gg/poe-2/atlas-trees/all-mechanics-farming-strategy" target="_blank" rel="noopener">↗ Ouvrir sur Mobalytics</a>
+          </div>
+
+          <div class="sub-bar" id="moba-tabs">
+            <button class="sub-btn active" onclick="openMobaTab('moba-normal', this)">Normal Atlas</button>
+            <button class="sub-btn" onclick="openMobaTab('moba-ritual', this)">Ritual</button>
+            <button class="sub-btn" onclick="openMobaTab('moba-abyss', this)">Abyss</button>
+            <button class="sub-btn" onclick="openMobaTab('moba-breach', this)">Breach</button>
+            <button class="sub-btn" onclick="openMobaTab('moba-expedition', this)">Expedition</button>
+            <button class="sub-btn" onclick="openMobaTab('moba-temple', this)">Temple</button>
+            <button class="sub-btn" onclick="openMobaTab('moba-anomaly', this)">Anomaly Maps</button>
+            <button class="sub-btn" onclick="openMobaTab('moba-spirit', this)">Spirit Boxes</button>
+          </div>
+
+          <div class="moba-pane active" id="moba-normal">
+            <div class="note note-warn">
+              <strong class="note-label t-bad">Points Atlas NON remboursables en 1.0</strong>
+              L'ordre de progression Early Endgame compte énormément pour ne pas sur-juicer tes maps avant que ton build tienne la route.
+            </div>
+
+            <div class="split">
+              <div class="split-col col-good">
+                <h4 class="t-good">1. Early Endgame (ordre Scorpius)</h4>
+                <ol class="list" style="font-size:0.86rem;">
+                  <li><strong>Essence Dowsing</strong> (Essence utile au build).</li>
+                  <li><strong>Divined Blessing : Seeking Shrine</strong> (Rarity).</li>
+                  <li>Petits nœuds <strong>Magic / Rare Monsters</strong>.</li>
+                  <li><strong>Eons of Contamination</strong> (drop <em>Irradiated Tablets</em>).</li>
+                  <li><strong>Evolving Throngs : Adaptation</strong> (Magic Monsters).</li>
+                  <li><strong>Eons of Domination</strong> (drop <em>Overseer Tablets</em>).</li>
+                  <li><strong>Rising Danger</strong> + <strong>Twin Threats</strong> (Rares dupliqués).</li>
+                  <li><strong>Valuable Paths</strong> (sustain Maps) + <strong>Specialised Seeker</strong> (sustain Tablettes).</li>
+                </ol>
+              </div>
+              <div class="split-col col-rare">
+                <h4 class="t-rare">2. Mid Endgame &amp; Nœuds Clés</h4>
+                <ul class="list" style="font-size:0.86rem;">
+                  <li><strong>The Chosen Path : Essences</strong> (puis modulable).</li>
+                  <li><strong>The Journey Ahead : Effectiveness</strong>.</li>
+                  <li><strong>Entire Star Cluster</strong> + petits nœuds.</li>
+                  <li><strong>Archaeological Interest</strong> (sustain Tablettes &amp; Maps).</li>
+                  <li><span class="t-rare">Reverse Transcription</span> + <span class="t-rare">Partial Translation</span> (+2 mods Tablettes → 4 mods Rare).</li>
+                  <li><strong>Industrial Improvements</strong> (4e slot Tablette sur City Maps).</li>
+                  <li><strong>Hidden Scars</strong> (Fracturing Orbs sur Cleansed) &amp; <strong>Exceptional Adornments</strong>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr><th>Atlas Master</th><th>Nœuds Mobalytics 1.0</th><th>Usage principal</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong class="t-rare">Jado</strong> (n°1)</td>
+                  <td><em>Unexpected Missions, Unforeseen Threats, <strong>Partial Translations</strong>, Ancient Activations</em></td>
+                  <td>Le plus utilisé : booste l'effet de tes tablettes (<em>Partial Translations</em>), extra map mod &amp; bases Exceptional.</td>
+                </tr>
+                <tr>
+                  <td><strong class="t-info">Doryani</strong></td>
+                  <td><em>Evolutionary Pressure, <strong>Improved Calibration</strong>, <strong>Disengaged Safeties</strong>, Volatile Connection</em></td>
+                  <td>Sustain Waystones / Prefixes-Suffixes, revive bonus et zones Corrupted/Cleansed (Fracturing Orbs).</td>
+                </tr>
+                <tr>
+                  <td><strong>Hilda</strong></td>
+                  <td><em>Breeding Season, Soul Eaters, <strong>Ancient Inscriptions</strong>, Lethal Adaptation</em></td>
+                  <td>Strats centrées sur <em>Ancient Inscriptions</em> et densité de monstres.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="moba-pane" id="moba-ritual">
+            <p><strong>Ritual — Omens &amp; Uniques T0</strong></p>
+            <ul class="list">
+              <li><strong>Atlas Master :</strong> <span class="t-rare">Jado</span> (<em>Partial Translations</em>) ou Hilda.</li>
+              <li><strong>Priorité Tree :</strong> Favours / Omens + Tribute / Rerolls (débloque vite <em>An Audience With The King</em>).</li>
+              <li><strong>Tablettes :</strong> Set 1 (<span class="t-rare">+2/+3 Rerolls</span> + Omens + Reduced Tribute) / Set 2 (Increased Tribute pour extraire).</li>
+            </ul>
+            <div class="rx-row"><code>"allo|l fa|ndo"</code><button class="rx-copy" onclick="copyRegex('&quot;allo|l fa|ndo&quot;')">Copier Regex Ritual</button></div>
+          </div>
+
+          <div class="moba-pane" id="moba-abyss">
+            <p><strong>Abyss — Omen of Light &amp; Abyssal Depths (Top Méta 1.0)</strong></p>
+            <ul class="list">
+              <li><strong>Atlas Master :</strong> <span class="t-rare">Jado</span> (<em>Partial Translations</em> + <em>Mysterious Gift</em> pour rouvrir les Abyssal Strongboxes).</li>
+              <li><strong>Priorité Tree :</strong> tout l'arbre Omens + Abyssal Depths + <strong>+10% Effectiveness par Pit fermé</strong>.</li>
+              <li><strong>Tablettes :</strong> <span class="t-rare">Abyssal Depths</span> + <span class="t-rare">Effectiveness/Pit (100%)</span> + <span class="t-rare">4 additional Abysses</span> + +1 random mod.</li>
+            </ul>
+            <div class="rx-row"><code>"nh|t,|ead|four|ndo"</code><button class="rx-copy" onclick="copyRegex('&quot;nh|t,|ead|four|ndo&quot;')">Copier Regex Abyss</button></div>
+          </div>
+
+          <div class="moba-pane" id="moba-breach">
+            <p><strong>Breach — Ground Loot, Hiveblood &amp; Wombgifts</strong></p>
+            <ul class="list">
+              <li><strong>Priorité Tree :</strong> côté gauche pour <strong>+30% Effectiveness Breach</strong> + Wombgifts/Hiveblood (+ 2 nœuds Hives si Strongholds).</li>
+              <li><strong>Note 1.0 :</strong> Unstable Breaches et Hives coexistent dans la même map sans s'écraser.</li>
+              <li><strong>Tablettes :</strong> <span class="t-rare">2 additional Rare monsters</span> + Double Effectiveness ou 50%+ Hiveblood/Wombgifts.</li>
+            </ul>
+            <div class="rx-row"><code>"2\(.*wh|(5\d|60)\(.*eb|(5\d|60)\(.*ts f"</code><button class="rx-copy" onclick="copyRegex('&quot;2\\(.*wh|(5\\d|60)\\(.*eb|(5\\d|60)\\(.*ts f&quot;')">Copier Regex Breach</button></div>
+          </div>
+
+          <div class="moba-pane" id="moba-expedition">
+            <p><strong>Expedition — Verisium Remnants &amp; Runic Monsters</strong></p>
+            <ul class="list">
+              <li><strong>Priorité Tree :</strong> le plus rapide à finir. Prends <strong>Extra Explosive</strong> et cible les drapeaux <em>Runic Monsters</em> (sources principales de tablettes).</li>
+              <li><strong>Tablettes :</strong> <span class="t-rare">Surpassing Chance Verisium Remnant</span> + Verisium Sentry / Effectiveness / Rare Monsters, ou Boss encased in ice + Unique +1 Rare mod.</li>
+            </ul>
+            <div class="rx-row"><code>"ndo|ant$"</code><button class="rx-copy" onclick="copyRegex('&quot;ndo|ant$&quot;')">Copier Verisium</button></div>
+          </div>
+
+          <div class="moba-pane" id="moba-temple">
+            <p><strong>Temple — Vaal Beacons</strong></p>
+            <ul class="list">
+              <li><strong>Priorité Tree :</strong> les 2 points <strong>20% chance d'ajouter un Vaal Unique Monster</strong> par Beacon (drops de raw currency + stacks de 3–6 Temple Tablets).</li>
+              <li><strong>Tablettes :</strong> <span class="t-rare">5–10% Additional Crystal</span> (vise 8–10%) + +1 random modifier.</li>
+            </ul>
+            <div class="rx-row"><code>"o g|^uniq|ndo"</code><button class="rx-copy" onclick="copyRegex('&quot;o g|^uniq|ndo&quot;')">Copier Regex Temple</button></div>
+          </div>
+
+          <div class="moba-pane" id="moba-anomaly">
+            <p><strong>Anomaly Maps &amp; Lineage Supports</strong></p>
+            <ul class="list">
+              <li><strong>Changement Atlas clé (Mobalytics) :</strong> bascule <strong>Forest Mastery</strong> de Rare Monsters vers <strong>Lineage Supports</strong>.</li>
+              <li><strong>Prudence Boss :</strong> attention à <em>Favour the Hero</em> (les Shrines sur les boss peuvent les rendre intuables).</li>
+              <li><strong>Waystones :</strong> haute Waystone Drop Chance (120–140%+) + Monster Effectiveness.</li>
+            </ul>
+          </div>
+
+          <div class="moba-pane" id="moba-spirit">
+            <p><strong>Spirit Boxes (Azmeri Spirits + Buried Strongboxes)</strong></p>
+            <ul class="list">
+              <li><strong>Atlas Master :</strong> <span class="t-rare">Jado</span> (<em>Mysterious Gift</em> → <em>Cryptic Keys</em> pour rouvrir les Strongboxes).</li>
+              <li><strong>Tablettes jackpot :</strong> <span class="t-rare">Buried Strongboxes</span> + <span class="t-rare">Additional Azmeri Spirit(s)</span> + Effectiveness / Rare Monsters.</li>
+            </ul>
+            <div class="rx-row"><code>"buried|azmeri|strongbox"</code><button class="rx-copy" onclick="copyRegex('&quot;buried|azmeri|strongbox&quot;')">Copier Regex Spirit Boxes</button></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB 4: WAYSTONES (HORS VIDEO ARKK — SOURCES EXTERNES)           -->
+      <!-- =============================================================== -->
+      <div class="tab-panel" id="tab-waystones">
+
+        <div class="note note-ext">
+          <strong class="note-label t-ext">Sources externes — Contenu hors vidéo d'Arkk</strong>
+          La vidéo d'Arkk ne couvre que les tablettes. Cet onglet dédié aux <strong>Waystones</strong> (cartes PoE 2) croise :
+          <strong>BawLoch (Maxroll / YouTube 1.0, 19 déc. 2026)</strong>, <strong>Mobalytics Waystone Crafting &amp; Abyss Tierlist</strong>, <strong>Mobalytics Endgame Progression 1.0 (Asmodeus)</strong>, <strong>aer0 (How to Roll Waystones)</strong> et les syntaxes Regex communautaires (<em>Reddit PoE 2 / CFNBoost / poe2.re</em>).
+        </div>
+
+        <!-- MINI GENERATEUR REGEX WAYSTONES (STYLE poe2.re/waystone) -->
+        <div class="builder-wrap">
+          <div class="builder-head">
+            <h3>Générateur Regex Waystones (client EN — filtre Safe &amp; Juice)</h3>
+            <div class="tc-row">
+              <button class="mini-btn" onclick="applyWsPreset('standard')">Safe Standard</button>
+              <button class="mini-btn" onclick="applyWsPreset('strict')">Safe Strict</button>
+              <button class="mini-btn" onclick="clearWsBuilder()">Reset</button>
+            </div>
+          </div>
+
+          <div class="builder-output">
+            <input type="text" id="ws-rx-out" readonly value="" placeholder="Coche les mods à éviter ou chasser…" />
+            <span class="char-count" id="ws-rx-len">0 / 250</span>
+            <button class="rx-copy" onclick="copyFromInput('ws-rx-out')">Copier</button>
+          </div>
+
+          <div class="split" style="margin: 0;">
+            <div>
+              <div class="rail-block-title"><span class="t-bad">Landmines à ÉVITER (génère un filtre "!")</span></div>
+              <div class="mod-checks" style="grid-template-columns: 1fr;" id="ws-bad-checks"></div>
+            </div>
+            <div>
+              <div class="rail-block-title"><span class="t-good">Mods à CHASSER (optionnel)</span></div>
+              <div class="mod-checks" style="grid-template-columns: 1fr;" id="ws-good-checks"></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="step-sec">
+          <div class="sec-head">
+            <h2>1. Méthode Standard : 6 mods → Filtre Regex → Vaal Orb</h2>
+          </div>
+          <ol class="list">
+            <li><strong>Sustain Doryani :</strong> il vend toujours un tier sous ton max complété — garde des backups aux paliers <strong>T6, T11, T14</strong>.</li>
+            <li><strong>Monter à 6 mods :</strong> <span class="t-rare">Alchemy</span> / <span class="t-rare">Regal</span> + <span class="t-curr">Exalted Orbs</span> (jamais de Perfect Orbs, 100 % des mods sont T1).</li>
+            <li><strong>Trio obligatoire pour le Tablet Farming 1.0 (BawLoch) :</strong> ne regarde pas que la Drop Chance ! Vise <span class="t-info">100%+ Waystone Drop Chance</span> + <span class="t-info">29%+ Monster Effectiveness</span> + <span class="t-info">Monster Rarity</span> (dispo à 2–3c en trade).</li>
+            <li><strong><span class="t-bad">Vaal Orb</span> sur tes 6 mods :</strong> peut upgrader en <strong>8 modifiers</strong> (méga loot) ou en <strong>Tier 16</strong> (~1/8, bases <em>ilvl 82 Exceptional</em>). Les T14 servent à traverser l'Atlas.</li>
+          </ol>
+        </section>
+
+        <section class="step-sec">
+          <div class="sec-head">
+            <h2>2. Méthode High-End / Profit-Craft (Mobalytics, 2–4 Div/map)</h2>
+          </div>
+          <ol class="list">
+            <li>Monte la Waystone à <strong>6 mods</strong> (Alch/Exalt).</li>
+            <li>Active <span class="t-ext">Omen of Chaotic Rarity</span> + claque <strong>1 seul</strong> <span class="t-curr">Chaos Orb</span> par carte (attention, n'en mets pas 2).</li>
+            <li>Active <span class="t-ext">Omen of Sinistral Necromancy</span> (force un Prefix) + <strong>Preserved Vertebrae</strong> → dévoile au <em>Well of Souls</em> (jackpot : <em>"Area is Overrun by the Abyssal"</em>).</li>
+            <li>Instill <strong>3× Liquid Paranoia</strong> (+% Rare Monsters, meilleur pour vendre) ou <strong>3× Liquid Greed</strong> (+% Rarity, top à jouer).</li>
+            <li>Si le mod Abyss est faible (Tier C−), claque une <span class="t-bad">Vaal Orb</span> pour tenter un T16 / reforge.</li>
+          </ol>
+        </section>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB 5: OUTILS & LIENS 1.0                                       -->
+      <!-- =============================================================== -->
+      <div class="tab-panel" id="tab-tools">
+        <section class="step-sec">
+          <div class="sec-head"><h2>Générateurs Regex &amp; Bases de données</h2></div>
+          <ul class="tool-list">
+            <li><a href="https://poe2.re/vendor" target="_blank" rel="noopener">poe2.re/vendor</a><span>Regex marchands PNJ (vitesse, sockets, skills, résistances)</span></li>
+            <li><a href="https://poe2.re/tablet" target="_blank" rel="noopener">poe2.re/tablet</a><span>Générateur Regex Tablettes complet (EN)</span></li>
+            <li><a href="https://poe2.re/waystone" target="_blank" rel="noopener">poe2.re/waystone</a><span>Générateur Regex Waystones complet (EN)</span></li>
+            <li><a href="https://manualdoexilado.com/en/path-of-exile-2-tablet-regex/" target="_blank" rel="noopener">Manual do Exilado (FR / EN)</a><span>Générateur 1.0.1 avec valeurs min. et support client français</span></li>
+            <li><a href="https://poe2db.tw/Tablet#PrecursorTowersMods" target="_blank" rel="noopener">PoE2DB — Mods Tablettes</a><span>100 % des Prefixes, Suffixes et plages exactes (cité par Arkk)</span></li>
+          </ul>
+        </section>
+
+        <section class="step-sec">
+          <div class="sec-head"><h2>Trade, Price-Check &amp; Strats 1.0</h2></div>
+          <ul class="tool-list">
+            <li><a href="https://kvan7.github.io/Exiled-Exchange-2/download" target="_blank" rel="noopener">Exiled Exchange 2</a><span>Overlay indispensable pour price-check en 1 raccourci</span></li>
+            <li><a href="https://www.pathofexile.com/trade2" target="_blank" rel="noopener">Trade Officiel PoE 2</a><span>Achat bulk de tablettes et vérification des prix</span></li>
+            <li><a href="https://mobalytics.gg/poe-2/atlas-trees/all-mechanics-farming-strategy" target="_blank" rel="noopener">Mobalytics — All Mechanics 1.0</a><span>8 variantes Atlas + Google Sheet de profits réels (Scorpius)</span></li>
+            <li><a href="https://maxroll.gg/poe2/currency/tablet-farming-strategy" target="_blank" rel="noopener">Maxroll — Tablet Farming 1.0</a><span>Guide complet Irradiated + Atlas Tree (BawLoch)</span></li>
+            <li><a href="https://farmofexile.com/poe2" target="_blank" rel="noopener">Farm of Exile</a><span>Comparatif strats 1.0 avec Complexité (/5) et Div/h live</span></li>
+            <li><a href="https://mobalytics.gg/poe-2/guides/waystone-abyss-modifier-tier-list" target="_blank" rel="noopener">Mobalytics — Waystone Abyss Craft</a><span>Méthode Omen of Chaotic Rarity + Well of Souls</span></li>
+            <li><a href="https://www.youtube.com/watch?v=QBpjmvO_3sw" target="_blank" rel="noopener">Vidéo Bonus — BawLoch (18 min)</a><span>Format condensé farm + craft de toutes les tablettes 1.0</span></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <!-- RIGHT: BIGGER VIDEO PLAYER + LIVE FR SUBTITLES DIRECTLY BELOW -->
+    <aside class="right-rail">
+      <div class="video-bar">
+        <span><strong>Arkk</strong> — Patch 1.0 (54 min)</span>
+        <div class="video-bar-btns">
+          <button class="mini-btn" onclick="jumpVideo(320, '05:20 — Début réel')">05:20</button>
+          <a class="tc-yt" id="yt-direct-link" href="https://www.youtube.com/watch?v=i7YMUfhvgjs" target="_blank" rel="noopener">YouTube ↗</a>
+        </div>
+      </div>
+
+      <div class="video-frame-wrap">
+        <div id="yt-player-slot"></div>
+      </div>
+
+      <div class="sub-area">
+        <div class="sub-toolbar">
+          <div class="sub-toolbar-left">
+            <span class="live-dot"></span>
+            <span>Sous-titres / Suivi Live FR</span>
+          </div>
+          <div class="video-bar-btns">
+            <button class="mini-btn" onclick="changeSubSize(-0.1)">A−</button>
+            <button class="mini-btn" onclick="changeSubSize(0.1)">A+</button>
+            <button class="mini-btn active" id="autoscroll-btn" onclick="toggleAutoScroll()">Auto : ON</button>
+          </div>
+        </div>
+
+        <div class="sub-now">
+          <div class="sub-now-top">
+            <span class="sub-now-title" id="live-now-heading">Intro — Pourquoi le Tablet Crafting imprime des Divines</span>
+            <span class="sub-now-tc" id="live-now-tc">00:00</span>
+          </div>
+          <div class="sub-now-text" id="live-now-text">Lance la vidéo ou clique un passage ci-dessous : ce bloc suit automatiquement Arkk en français.</div>
+        </div>
+
+        <div class="sub-list" id="live-list"></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <div id="toast">Copié</div>
+
+  <script>
+    const VIDEO_ID = 'i7YMUfhvgjs';
+    const LIVE_SEGMENTS = [{"t": 0, "tc": "00:00", "title": "Intro — Pourquoi le Tablet Crafting imprime des Divines", "text": "Arkk présente sa source de revenu la plus fiable sur PoE 2 : le craft de tablettes fonctionne dès le jour 1 et jusqu'à la fin de la ligue. Il montre une Ritual Tablet vendue entre 14 et 17 Divines, et précise que certains jackpots montent à 50–100 Divines."}, {"t": 124, "tc": "02:04", "title": "Présentation de la chaîne (facultatif)", "text": "Il résume ses 3 méthodes de profit sur chaque ligue : Tablet Crafting (sujet du jour), Profit Crafting de stuff (ex. amulettes +4 skills / 50 Spirit) et Target Farming. Il est niveau 98,5 et publiera ses guides de target farm 1.0 après le lvl 100. Tu peux sauter direct à 05:20."}, {"t": 320, "tc": "05:20", "title": "Les 3 Piliers du Tablet Crafting (Vrai début)", "text": "Tout repose sur 3 compétences : 1) Crafter et recycler les tablettes, 2) Bien price-check et ajuster ses prix, 3) Connaître les mods les plus chers pour chaque famille. On passe en jeu pour voir les 2 premiers piliers en direct."}, {"t": 377, "tc": "06:17", "title": "Démo en jeu — Onglet de Temple Tablets", "text": "Il utilise son onglet de Temple Tablets accumulées pendant 2 semaines de 1.0 (sans jamais y avoir touché). La logique qu'il va dérouler s'applique à l'identique sur les 8 familles de tablettes."}, {"t": 450, "tc": "07:30", "title": "Anatomie : Familles, Prefixes & Suffixes", "text": "Chaque famille (Temple, Abyss, Ritual…) partage à peu près les mêmes Prefixes, mais possède ses propres Suffixes. Une tablette Rare a 2 Prefixes + 2 Suffixes. Sur Temple, on chasse 2 Suffixes : Additional Crystals et +1 Additional Random Map Modifier."}, {"t": 515, "tc": "08:35", "title": "Potentiel de profit des autres familles", "text": "Temple est un exemple simple, mais pas la famille la plus chère : sur Expedition ou Breach, des combos rares ont déjà dépassé les 100 Divines."}, {"t": 580, "tc": "09:40", "title": "Étape 1 — Fouiller ses tablettes déjà dans le coffre", "text": "Avant d'utiliser la moindre currency, utilise la barre de recherche en bas du coffre. Arkk tape 'crystal' (rien), puis 'random' : 1 tablette s'allume déjà avec 14% Effectiveness + 1 additional random modifier."}, {"t": 631, "tc": "10:31", "title": "Importance du roll chiffré & mise en sécurité", "text": "Vérifie toujours la valeur du jet dans sa fourchette (ici 14% sur 10–15%). Un haut roll booste fortement le prix. Il sort tout de suite cette bonne tablette dans la partie droite de son inventaire pour ne pas cliquer dessus par erreur."}, {"t": 689, "tc": "11:29", "title": "Étape 2 — Normal → Magic (Orb of Transmutation)", "text": "Tape 'normal' dans la recherche : toutes les tablettes blanches (0 mod) s'illuminent. Prends tes Orbs of Transmutation et clique dessus pour les passer en Magic (nom bleu, 1 mod). Les tablettes éligibles affichent un léger cadre lumineux."}, {"t": 827, "tc": "13:47", "title": "Filtre #1 après Transmutation : premier jackpot", "text": "Arkk retape 'crystal' : 1 tablette s'allume avec 9% Additional Crystal (presque parfait sur 5–10%). Il la price-check telle quelle avec ce seul mod : elle vaut déjà ~32 Chaos (1,1 à 1,2 Divine). Il la met à droite, puis vérifie 'random' (0 résultat)."}, {"t": 944, "tc": "15:44", "title": "Étape 3 — Ajouter le 2e mod (Orb of Augmentation)", "text": "On passe aux Orbs of Augmentation : le jeu encadre en clair toutes les tablettes bleues qui n'ont qu'1 mod. Il clique sur tout l'onglet pour monter chaque tablette bleue à 2 modifiers."}, {"t": 1052, "tc": "17:32", "title": "Filtre #2 après Augmentation", "text": "Nouveau passage de 'crystal' : 2 nouvelles tablettes s'allument (6% et 8%). Il les sort immédiatement à droite de son inventaire. 'random' donne 0 résultat."}, {"t": 1094, "tc": "18:14", "title": "Faut-il perdre du temps sur les mods Tier B/C ?", "text": "Tu pourrais trier les petits mods (XP, Effectiveness seul, Rare Monsters seul) pour gratter quelques Exalts/Chaos. Arkk conseille de ne PAS le faire : pendant que tu vends des tablettes à 3c, tu ne farmes pas. Reste focus sur les vrais jackpots."}, {"t": 1160, "tc": "19:20", "title": "MOMENT CLÉ — Regal Orb vs Orb of Alchemy", "text": "Deux façons de passer en Rare : 1) REGAL ORB garde tes bons mods existants et en ajoute un → à réserver aux bonnes bleues à droite de ton inventaire. 2) ORB OF ALCHEMY efface les 2 mods pourris et génère 4 mods tout neufs → un 2e tirage gratuit sur les mauvaises bleues du coffre."}, {"t": 1272, "tc": "21:12", "title": "Étape 4 — Bulk Alchemy sur tout le coffre", "text": "Après avoir acheté un stack d'Orbs of Alchemy, il clique sur toutes les mauvaises tablettes bleues restées dans le coffre. Elles passent toutes en Rare (nom jaune) avec leurs 4 slots de mods complets (2 Prefixes + 2 Suffixes)."}, {"t": 1380, "tc": "23:00", "title": "Étape 5 — Filtrer les Rares & piège des faux positifs", "text": "Il retape 'crystal' dans le coffre tout jaune : plein de tablettes s'allument. Attention aux faux positifs : certaines s'illuminent sans avoir le bon mod, donc passe toujours la souris dessus. Il déplace les vraies bonnes Rares au MILIEU de son inventaire."}, {"t": 1489, "tc": "24:49", "title": "Organisation de l'inventaire (Milieu vs Droite)", "text": "Au milieu : les Rares déjà à 4 mods, prêtes pour le Shop. À droite : les Magic mises de côté plus tôt qu'il reste à finir. On garde les mauvaises Rares dans le coffre pour le recyclage plus tard."}, {"t": 1547, "tc": "25:47", "title": "Finir les Magic de droite : Augment → Regal → Exalt", "text": "Il vérifie que ses Magic de droite ont bien 2 mods (celle à 1 mod reçoit d'abord une Augmentation → Effectiveness). Ensuite : Regal Orb sur toutes (garde les bons mods → 3 mods ; petit lapsus d'Arkk à 26:23 qui dit 'Augmentation' au lieu d'Alchemy), puis Exalted Orb pour remplir le 4e mod."}, {"t": 1655, "tc": "27:35", "title": "Étape 6 — Créer un onglet Shop par famille", "text": "Il ouvre un onglet de vente dédié 'Temple Tablets'. Astuce : regrouper une même famille dans un onglet encourage le 'window shopping' — un joueur qui vient pour 1 tablette t'en achète souvent plusieurs d'un coup."}, {"t": 1729, "tc": "28:49", "title": "Méthode anti-confusion au Price-Check", "text": "Pour ne jamais te mélanger les pinceaux : price-check 1 tablette → déplace-la aussitôt dans ton onglet Shop avec son prix → passe à la suivante."}, {"t": 1811, "tc": "30:11", "title": "Bien cocher ses mods sur le Price-Checker", "text": "Coche le mod jackpot + les vrais bons mods (ex. Effectiveness) et regarde le mode élargi (Broad) pour voir la vraie fourchette du marché (ici 3–4 Divines). Ne coche PAS les mods morts qui faussent les prix."}, {"t": 1860, "tc": "31:00", "title": "Stratégie des 3 paliers de prix", "text": "Si une tablette vaut 3–4 Divines : liste d'abord un peu au-dessus (5 Divines). Quelques heures plus tard, baisse au prix marché (4 Divines) et laisse tourner la nuit. Si elle reste invendue, descends à 3 Divines pour encaisser vite."}, {"t": 1914, "tc": "31:54", "title": "Exemples concrets de pricing en direct", "text": "Arkk price-check toute sa série en live : 1–2 Div, 3 Div, 4 Div (il décoche 'Experience' qui affichait un faux 18 Div irréaliste), 39 Chaos, puis 4 Div sur un combo Effectiveness + Rare Monsters."}, {"t": 2071, "tc": "34:31", "title": "Étape 7 — Recycler les briques en 3-pour-1", "text": "Ne vends JAMAIS les mauvaises tablettes au PNJ. Il ramasse toutes les briques restantes et file à la Reforging Bench (Forge Master's Bench, débloquée pendant la campagne)."}, {"t": 2143, "tc": "35:43", "title": "Reforging Bench en pratique", "text": "Mets 3 tablettes de la même famille → Reforge → ça te rend 1 tablette Rare non identifiée toute neuve. Il passe tout son stock de briques au broyeur 3-pour-1."}, {"t": 2187, "tc": "36:27", "title": "Identification chez Doryani & nouveau filtre", "text": "Il fait tout identifier en 1 clic chez Doryani, repose tout dans le coffre et retape 'crystal' puis 'random'. Pour l'instant, 0 hit… mais ce n'est pas fini."}, {"t": 2233, "tc": "37:13", "title": "ASTUCE EN OR — Exalt les tablettes 3 mods", "text": "Les tablettes sorties du Reforge n'ont souvent que 3 mods au lieu de 4. Arkk passe une Exalted Orb sur toutes celles qui sont éligibles, refiltre à 37:53 → un nouveau Additional Crystal tombe sur le 4e mod."}, {"t": 2295, "tc": "38:15", "title": "Boucler jusqu'à la fin & rythme conseillé", "text": "Répète Reforge 3-pour-1 → Doryani → Exalt → Filtre jusqu'à ce qu'il ne te reste que 1 ou 2 tablettes. Fais cette routine tous les 3–4 jours sur chaque famille : c'est un vrai revenu fixe en Divines."}, {"t": 2441, "tc": "40:41", "title": "Revue des 8 familles — Prefixes & PoE2DB", "text": "Début de la présentation des 8 familles. Rappel : les Prefixes sont presque toujours les mêmes partout, ce sont les Suffixes qui changent. Utilise PoE2DB pour consulter la liste exhaustive."}, {"t": 2482, "tc": "41:22", "title": "Famille 1/8 — Delirium (+ Règle universelle)", "text": "Pas de mod solo miracle sur Delirium : on cherche des combos (Simulacrum Splinters stack size + Effectiveness + Pack Size). Rappel clé : '+1 Additional Random Map Modifier' est JACKPOT sur les 8 familles."}, {"t": 2594, "tc": "43:14", "title": "Famille 2/8 — Breach (Star du Group Play)", "text": "Très rentable grâce aux groupes. Jackpot : 'Unstable Breaches spawn 1–2 additional Rare monsters when stabilized'. Gros multiplicateur : Double Effectiveness (Prefix générique + Suffix Rare Breach Monsters)."}, {"t": 2674, "tc": "44:34", "title": "Famille 3/8 — Temple (La plus simple)", "text": "Ultra rapide à trier : tu vises uniquement 'Additional Crystal' (vérifie le % entre 5 et 10 %) ou '+1 Additional Random Modifier'. Le mod Vaal Beacon Unique Monster est secondaire."}, {"t": 2699, "tc": "44:59", "title": "Famille 4/8 — Ritual (2 sets & gros jackpots)", "text": "Set 1 (pêcher Omens / Mageblood / Headhunter) : 'Reroll Favours 1–3 additional times' (roi absolu), 'Increased chance to be Omens' et réduction du coût de Defer. Set 2 (extraire) : 'Increased Tribute', réapparition rapide et coût réduit."}, {"t": 2877, "tc": "47:57", "title": "Famille 5/8 — Expedition (Jusqu'à 100+ Div)", "text": "Arkk a vendu une Expedition jusqu'à 120 Divines sur la ligue précédente. Mod roi : '+30–40% Surpassing Chance to contain an Additional Verisium Remnant', à coupler avec d'autres mods Tier 1/2."}, {"t": 2958, "tc": "49:18", "title": "Famille 6/8 — Abyss (Méta 1.0 Omen of Light)", "text": "Parmi les plus chères en 1.0 (Omen of Light à 12–15 Divines). Les 3 gros Suffixes : Abyssal Depths, Effectiveness per closed Pit (jusqu'à 100%) et 4 Additional Abysses. Aussi très demandée pour le leveling 95–100 (XP + Shrines)."}, {"t": 3108, "tc": "51:48", "title": "Famille 7/8 — Irradiated", "text": "Moins rentable en pur profit-craft que Ritual/Abyss/Expedition (tu peux la skip si tu manques de temps). On cherche surtout '+1 random modifier' avec Effectiveness, Rare Monsters ou XP (et Waystone Quantity pour tes propres runs de Tablet Farm)."}, {"t": 3172, "tc": "52:52", "title": "Famille 8/8 — Overseer & Conclusion", "text": "La moins chère, mais elle a une niche unique : c'est la SEULE tablette qui peut roll '2 Additional Shrines' (leveling 95–100), plus le Double XP (Map XP + Boss XP). Fin du guide."}];
+    const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+
+    let ytPlayer = null;
+    let ytApiReady = false;
+    let pendingSeek = null;
+    let currentSegIndex = 0;
+    let autoScrollEnabled = true;
+    let subFontSize = 1.06;
+    let syncTimer = null;
+
+    // =========================================================================
+    // 1. TABS & NAVIGATION
+    // =========================================================================
+    function openTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToSection(tabId, sectionId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 25);
+    }
+
+    function openMobaTab(paneId, btn) {
+      document.querySelectorAll('.moba-pane').forEach(p => p.classList.toggle('active', p.id === paneId));
+      document.querySelectorAll('#moba-tabs .sub-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function filterTablets(family, btn) {
+      document.querySelectorAll('#tablet-filters .sub-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.fam-entry').forEach(el => {
+        el.classList.toggle('hidden', family !== 'all' && el.dataset.family !== family);
+      });
+    }
+
+    function toggleVideoWidth() {
+      const wide = document.body.classList.toggle('video-wide');
+      document.getElementById('wide-btn').textContent = wide ? '↔ Vidéo : Grande' : '↔ Vidéo : Normale';
+    }
+
+    // =========================================================================
+    // 2. MINI REGEX BUILDER — TABLETTES (style poe2.re/tablet)
+    // =========================================================================
+    const TAB_MODS = {
+      common: [
+        { label: '+1–2 Random Map Modifiers', token: 'ndo', kind: 'suffix', def: true },
+        { label: '+1 Rogue Exile', token: 'nh', kind: 'suffix', def: false },
+        { label: 'Monster Effectiveness (10–15%)', token: '^monsters h', kind: 'prefix', def: false },
+        { label: '% Rare Monsters', token: 'r of ra', kind: 'prefix', def: false },
+        { label: 'Rarity of Items found', token: 'ms f', kind: 'prefix', def: false },
+        { label: 'Waystone Quantity (30–40%)', token: 'wayst', kind: 'prefix', def: false }
+      ],
+      ritual: [
+        { label: 'Reroll Favours 1–3x (Jackpot)', token: 'allo', kind: 'suffix', def: true },
+        { label: 'Chance to be Omens', token: 'l fa', kind: 'suffix', def: true },
+        { label: 'Deferring reduced Tribute', token: 'rri', kind: 'suffix', def: false },
+        { label: 'Rerolling reduced Tribute', token: '^rer', kind: 'suffix', def: false }
+      ],
+      abyss: [
+        { label: 'Abyssal Depths', token: 'ead', kind: 'suffix', def: true },
+        { label: 'Effectiveness per closed Pit', token: 't,', kind: 'suffix', def: true },
+        { label: '4 Additional Abysses', token: 'four', kind: 'suffix', def: true },
+        { label: '+1 Rogue Exile', token: 'nh', kind: 'suffix', def: true }
+      ],
+      breach: [
+        { label: 'Unstable Breaches +2 Rares', token: '2\\(.*wh', kind: 'suffix', def: true },
+        { label: '50%+ Hiveblood', token: '(5\\d|60)\\(.*eb', kind: 'suffix', def: true },
+        { label: '50%+ Wombgifts', token: '(5\\d|60)\\(.*ts f', kind: 'suffix', def: true }
+      ],
+      expedition: [
+        { label: 'Additional Verisium Remnant', token: 'ant$', kind: 'suffix', def: true },
+        { label: 'Boss encased in ice', token: 'nca', kind: 'suffix', def: false },
+        { label: 'Unique +1 Rare Modifier', token: '^uniq', kind: 'suffix', def: false },
+        { label: 'Buried Strongboxes', token: 'buried', kind: 'suffix', def: false }
+      ],
+      temple: [
+        { label: 'Additional Crystal (Vaal Beacons)', token: 'o g', kind: 'suffix', def: true },
+        { label: 'Unique +1 Rare Modifier', token: '^uniq', kind: 'suffix', def: true }
+      ],
+      delirium: [
+        { label: 'Simulacrum Splinters stack size', token: 'tac', kind: 'suffix', def: true },
+        { label: 'Fracturing Mirrors', token: 'fra', kind: 'suffix', def: true },
+        { label: 'Unique Boss spawn chance', token: 'nco', kind: 'suffix', def: true },
+        { label: 'Increased Mirror Shards', token: 'har', kind: 'suffix', def: true }
+      ],
+      irradiated: [
+        { label: 'Waystone Quantity (30–40%)', token: 'wayst', kind: 'prefix', def: true },
+        { label: 'Monster Effectiveness (10–15%)', token: '^monsters h', kind: 'prefix', def: true },
+        { label: '% Rare Monsters', token: 'r of ra', kind: 'prefix', def: true },
+        { label: 'Increased Experience', token: 'experi', kind: 'prefix', def: false }
+      ],
+      overseer: [
+        { label: '2 Additional Shrines (Leveling)', token: '2.*shrine', kind: 'suffix', def: true },
+        { label: 'Increased Experience (Map/Boss)', token: 'experi', kind: 'prefix', def: true },
+        { label: 'Azmeri Spirit', token: 'azmeri', kind: 'suffix', def: false }
+      ]
+    };
+
+    let currentBuilderFam = 'ritual';
+
+    function selectBuilderFam(fam, btn) {
+      currentBuilderFam = fam;
+      document.querySelectorAll('#builder-fam-bar .sub-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderTabBuilder(true);
+    }
+
+    function renderTabBuilder(useDefaults) {
+      const container = document.getElementById('tab-mod-checks');
+      container.innerHTML = '';
+      const seen = new Set();
+      const items = [...(TAB_MODS[currentBuilderFam] || []), ...TAB_MODS.common].filter(m => {
+        if (seen.has(m.token)) return false;
+        seen.add(m.token);
+        return true;
+      });
+      items.forEach(m => {
+        const lbl = document.createElement('label');
+        lbl.className = 'mod-chk' + (m.kind === 'suffix' ? ' is-suffix' : '');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.value = m.token;
+        cb.checked = useDefaults ? !!m.def : false;
+        cb.addEventListener('change', updateTabRegex);
+        const sp = document.createElement('span');
+        sp.textContent = m.label;
+        lbl.appendChild(cb);
+        lbl.appendChild(sp);
+        container.appendChild(lbl);
+      });
+      updateTabRegex();
+    }
+
+    function updateTabRegex() {
+      const tokens = Array.from(document.querySelectorAll('#tab-mod-checks input:checked')).map(i => i.value);
+      const out = tokens.length ? `"${tokens.join('|')}"` : '';
+      document.getElementById('tab-rx-out').value = out;
+      const lenEl = document.getElementById('tab-rx-len');
+      lenEl.textContent = `${out.length} / 250`;
+      lenEl.classList.toggle('over', out.length > 250);
+    }
+
+    function applyTabPreset() { renderTabBuilder(true); }
+    function clearTabBuilder() { renderTabBuilder(false); }
+
+    // =========================================================================
+    // 3. MINI REGEX BUILDER — WAYSTONES (style poe2.re/waystone)
+    // =========================================================================
+    const WS_BAD = [
+      { id: 'bur', label: 'Burning Ground', token: 'f bur', std: true, strict: true },
+      { id: 'ew',  label: 'Elemental Weakness', token: 'l w', std: true, strict: true },
+      { id: 'rec', label: 'Less Recovery Rate (Life/ES)', token: 's r', std: true, strict: true },
+      { id: 'pen', label: 'Elemental Penetration', token: 'al r', std: true, strict: true },
+      { id: 'max', label: '-% Max Elemental Res', token: '% max', std: true, strict: true },
+      { id: 'cd',  label: 'Less Cooldown Recovery', token: 'coold', std: false, strict: true },
+      { id: 'ail', label: 'Ailment Threshold', token: 'ail', std: false, strict: true },
+      { id: 'eva', label: 'Evasive Monsters', token: 'evasive', std: false, strict: true },
+      { id: 'tc',  label: 'Temporal Chains', token: 'temporal', std: false, strict: false }
+    ];
+    const WS_GOOD = [
+      { id: 'r70', label: 'Rarity of Items > 70%', token: '[7-9]\\d+\\D{12}r|[1]\\d\\d+\\D{12}r' },
+      { id: 'pck', label: 'Increased Monster Packs', token: 'ber of monster p' },
+      { id: 'rmd', label: 'Rare Monsters +1 Modifier', token: 'tional mod' },
+      { id: 'eff', label: 'Monster Effectiveness', token: 'effectiveness' }
+    ];
+
+    function initWsBuilder() {
+      const badWrap = document.getElementById('ws-bad-checks');
+      const goodWrap = document.getElementById('ws-good-checks');
+      WS_BAD.forEach(m => {
+        const lbl = document.createElement('label');
+        lbl.className = 'mod-chk is-bad';
+        lbl.innerHTML = `<input type="checkbox" data-ws-bad="${m.id}" value="${m.token}" ${m.std ? 'checked' : ''} /><span>${m.label}</span>`;
+        lbl.querySelector('input').addEventListener('change', updateWsRegex);
+        badWrap.appendChild(lbl);
+      });
+      WS_GOOD.forEach(m => {
+        const lbl = document.createElement('label');
+        lbl.className = 'mod-chk is-good';
+        lbl.innerHTML = `<input type="checkbox" data-ws-good="${m.id}" value="${m.token}" /><span>${m.label}</span>`;
+        lbl.querySelector('input').addEventListener('change', updateWsRegex);
+        goodWrap.appendChild(lbl);
+      });
+      updateWsRegex();
+    }
+
+    function updateWsRegex() {
+      const bads = Array.from(document.querySelectorAll('#ws-bad-checks input:checked')).map(i => i.value);
+      const goods = Array.from(document.querySelectorAll('#ws-good-checks input:checked')).map(i => i.value);
+      const parts = [];
+      if (bads.length) parts.push(`"!${bads.join('|')}"`);
+      if (goods.length) parts.push(`"${goods.join('|')}"`);
+      const out = parts.join(' ');
+      document.getElementById('ws-rx-out').value = out;
+      const lenEl = document.getElementById('ws-rx-len');
+      lenEl.textContent = `${out.length} / 250`;
+      lenEl.classList.toggle('over', out.length > 250);
+    }
+
+    function applyWsPreset(mode) {
+      WS_BAD.forEach(m => {
+        const cb = document.querySelector(`input[data-ws-bad="${m.id}"]`);
+        if (cb) cb.checked = mode === 'strict' ? m.strict : m.std;
+      });
+      updateWsRegex();
+    }
+
+    function clearWsBuilder() {
+      document.querySelectorAll('#ws-bad-checks input, #ws-good-checks input').forEach(cb => cb.checked = false);
+      updateWsRegex();
+    }
+
+    // =========================================================================
+    // 4. LIVE FRENCH SUBTITLES & YOUTUBE SYNC
+    // =========================================================================
+    const liveListEl = document.getElementById('live-list');
+    LIVE_SEGMENTS.forEach((seg, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sub-item' + (idx === 0 ? ' active' : '');
+      btn.innerHTML = `
+        <div class="sub-item-head">
+          <span class="sub-item-tc">${seg.tc}</span>
+          <span class="sub-item-title">${seg.title}</span>
+        </div>
+        <div class="sub-item-body">${seg.text}</div>
+      `;
+      btn.addEventListener('click', () => {
+        setActiveSegment(idx, false);
+        jumpVideo(seg.t, `${seg.tc} — ${seg.title}`);
+      });
+      liveListEl.appendChild(btn);
+    });
+
+    function setActiveSegment(idx, doScroll) {
+      if (idx < 0 || idx >= LIVE_SEGMENTS.length) return;
+      currentSegIndex = idx;
+      const seg = LIVE_SEGMENTS[idx];
+      document.getElementById('live-now-tc').textContent = seg.tc;
+      document.getElementById('live-now-heading').textContent = seg.title;
+      document.getElementById('live-now-text').textContent = seg.text;
+
+      const items = liveListEl.querySelectorAll('.sub-item');
+      items.forEach((el, i) => el.classList.toggle('active', i === idx));
+      if (doScroll && autoScrollEnabled && items[idx]) {
+        items[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function findSegmentForTime(sec) {
+      let found = 0;
+      for (let i = 0; i < LIVE_SEGMENTS.length; i++) {
+        if (sec >= LIVE_SEGMENTS[i].t) found = i;
+        else break;
+      }
+      return found;
+    }
+
+    function startSyncLoop() {
+      if (syncTimer) clearInterval(syncTimer);
+      syncTimer = setInterval(() => {
+        if (!ytApiReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+        const t = ytPlayer.getCurrentTime();
+        if (typeof t === 'number' && !isNaN(t)) {
+          const idx = findSegmentForTime(t);
+          if (idx !== currentSegIndex) setActiveSegment(idx, true);
+        }
+      }, 500);
+    }
+
+    function changeSubSize(delta) {
+      subFontSize = Math.min(1.5, Math.max(0.85, +(subFontSize + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--sub-size', subFontSize + 'rem');
+      try { localStorage.setItem('poe2_sub_size', String(subFontSize)); } catch (e) {}
+      showToast(`Texte FR : ${Math.round(subFontSize * 100)} %`);
+    }
+
+    function toggleAutoScroll() {
+      autoScrollEnabled = !autoScrollEnabled;
+      const btn = document.getElementById('autoscroll-btn');
+      btn.textContent = autoScrollEnabled ? 'Auto : ON' : 'Auto : OFF';
+      btn.classList.toggle('active', autoScrollEnabled);
+    }
+
+    try {
+      const savedSize = parseFloat(localStorage.getItem('poe2_sub_size'));
+      if (savedSize >= 0.85 && savedSize <= 1.5) {
+        subFontSize = savedSize;
+        document.documentElement.style.setProperty('--sub-size', subFontSize + 'rem');
+      }
+    } catch (e) {}
+
+    function mountFallbackIframe(startSeconds, autoplay) {
+      const slot = document.getElementById('yt-player-slot');
+      if (!slot) return;
+      const params = new URLSearchParams({ rel: '0', cc_lang_pref: 'fr' });
+      if (startSeconds > 0) params.set('start', String(startSeconds));
+      if (autoplay) params.set('autoplay', '1');
+      slot.innerHTML = `<iframe
+        id="yt-fallback-iframe"
+        src="https://www.youtube.com/embed/${VIDEO_ID}?${params.toString()}"
+        title="PoE2 Patch 1.0 | How To Make Currency with Tablet Crafting"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>`;
+    }
+
+    if (isHttp) {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.onerror = () => mountFallbackIframe(0, false);
+      document.head.appendChild(tag);
+      setTimeout(() => {
+        if (!ytApiReady && !document.getElementById('yt-fallback-iframe')) {
+          mountFallbackIframe(0, false);
+        }
+      }, 3500);
+    } else {
+      mountFallbackIframe(0, false);
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      const slot = document.getElementById('yt-player-slot');
+      if (!slot) return;
+      slot.innerHTML = '';
+      ytPlayer = new YT.Player('yt-player-slot', {
+        videoId: VIDEO_ID,
+        playerVars: { rel: 0, modestbranding: 1, cc_lang_pref: 'fr', origin: window.location.origin },
+        events: {
+          onReady: () => {
+            ytApiReady = true;
+            startSyncLoop();
+            if (pendingSeek !== null) {
+              ytPlayer.seekTo(pendingSeek, true);
+              ytPlayer.playVideo();
+              pendingSeek = null;
+            }
+          }
+        }
+      });
+    };
+
+    function jumpVideo(seconds, label) {
+      document.getElementById('yt-direct-link').href = `https://www.youtube.com/watch?v=${VIDEO_ID}&t=${seconds}s`;
+      setActiveSegment(findSegmentForTime(seconds), true);
+
+      if (ytApiReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+        ytPlayer.seekTo(seconds, true);
+        ytPlayer.playVideo();
+      } else if (isHttp && !document.getElementById('yt-fallback-iframe')) {
+        pendingSeek = seconds;
+      } else {
+        mountFallbackIframe(seconds, true);
+      }
+
+      if (window.innerWidth <= 900) {
+        document.querySelector('.video-frame-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      showToast(`▶ ${label}`);
+    }
+
+    // =========================================================================
+    // 5. COPY HELPERS & CHECKLIST
+    // =========================================================================
+    function copyText(text, msg) {
+      if (!text) return showToast('Rien à copier');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    function copyRegex(text) { copyText(text, 'Regex copié (Ctrl+F dans le coffre)'); }
+    function copyFromInput(id) { copyRegex(document.getElementById(id).value); }
+    function copyPageUrl() { copyText(window.location.href, 'Lien copié'); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    const STORAGE_KEY = 'poe2_tablet_craft_guide_v1';
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][data-step]');
+
+    function loadProgress() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+      checkboxes.forEach(cb => {
+        cb.checked = !!saved[cb.dataset.step];
+        cb.closest('.chk').classList.toggle('done', cb.checked);
+      });
+      updateProgressUI();
+    }
+
+    function saveProgress() {
+      const state = {};
+      checkboxes.forEach(cb => { state[cb.dataset.step] = cb.checked; });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const total = checkboxes.length;
+      const done = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = `${done} / ${total} étapes`;
+      document.getElementById('progress-pct').textContent = pct + ' %';
+    }
+
+    function resetProgress() {
+      checkboxes.forEach(cb => {
+        cb.checked = false;
+        cb.closest('.chk').classList.remove('done');
+      });
+      saveProgress();
+      showToast('Checklist réinitialisée');
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.chk').classList.toggle('done', cb.checked);
+        saveProgress();
+      });
+    });
+
+    // Init
+    loadProgress();
+    setActiveSegment(0, false);
+    renderTabBuilder(true);
+    initWsBuilder();
+  </script>
+</body>
+</html>
